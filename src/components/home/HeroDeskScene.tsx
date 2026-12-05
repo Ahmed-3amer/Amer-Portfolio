@@ -8,6 +8,7 @@ import {
 import { useCvModal } from '@/context/CvModalContext';
 import { useSmoothScroll } from '@/context/SmoothScrollContext';
 import { PROFILE } from '@/data/profile';
+import { FORMATTED_PROJECT_COUNT } from '@/data/projects';
 
 export function HeroDeskScene() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,7 +16,6 @@ export function HeroDeskScene() {
   // Scroll-driven choreography refs (zero mouse/hover motion — strictly scroll-driven!)
   const skyWrapRef = useRef<HTMLDivElement>(null);
   const shadowPlateRef = useRef<HTMLDivElement>(null);
-  const windowUnitRef = useRef<HTMLDivElement>(null);
   const introCueRef = useRef<HTMLDivElement>(null);
   const introRuleRef = useRef<HTMLSpanElement>(null);
   const introEyebrowRef = useRef<HTMLParagraphElement>(null);
@@ -247,7 +247,7 @@ export function HeroDeskScene() {
         },
       });
 
-      // Continuous subtle parallax across Window & Cast Shadow (scroll only)
+      // Continuous subtle parallax across Sky behind glass & Cast Shadow on wall (window frame itself stays fixed in place)
       if (skyWrapRef.current) {
         tl.fromTo(
           skyWrapRef.current,
@@ -270,20 +270,6 @@ export function HeroDeskScene() {
           {
             x: 48,
             y: 34,
-            duration: 1,
-            ease: 'none',
-            force3D: true,
-          },
-          0,
-        );
-      }
-
-      if (windowUnitRef.current) {
-        tl.fromTo(
-          windowUnitRef.current,
-          { y: 0 },
-          {
-            y: isMobile ? -6 : -12,
             duration: 1,
             ease: 'none',
             force3D: true,
@@ -659,11 +645,11 @@ export function HeroDeskScene() {
         {/* Core Studio Stage: Left Interactive Workstation + Right Enlarged 4-Sided Window */}
         <div className="relative grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-6">
           {/* LEFT STAGE (7 cols on desktop): Front-On Larger Creative Workstation + 3D Flying Papers */}
-          <div className="hero-perspective hero-folio-stack relative z-20 flex h-full min-h-0 flex-col justify-start pt-[28svh] md:pt-[27svh] lg:col-span-7 lg:pt-[76px]">
+          <div className="hero-perspective hero-folio-stack relative z-20 flex h-full min-h-0 flex-col justify-start pt-[242px] lg:col-span-7 lg:pt-[76px]">
             {/* Initial Quiet Studio Entrance Prompt (animated with crisp 1.15s paper-edge choreography at scrollY = 0) */}
             <div
               ref={introCueRef}
-              className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center pr-2"
+              className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center pt-16 pr-2 lg:pt-0"
             >
               <div className="flex items-center gap-3">
                 <span
@@ -979,7 +965,7 @@ export function HeroDeskScene() {
                 <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => scrollTo('#window-portal')}
+                    onClick={() => scrollTo('#selected-work')}
                     className="font-mono-tech surface-transition inline-flex cursor-pointer items-center gap-2 border px-4 py-2 text-[10px] tracking-[0.16em] uppercase hover:opacity-85 md:text-[11px]"
                     style={{
                       backgroundColor: 'var(--ink-primary)',
@@ -1016,10 +1002,7 @@ export function HeroDeskScene() {
 
           {/* RIGHT STAGE (5 cols on desktop): Enlarged Framed 4-Sided Architectural Window embracing DAY / NIGHT */}
           <div className="hidden h-full items-stretch justify-end pt-3 pb-4 lg:col-span-5 lg:flex">
-            <div
-              ref={windowUnitRef}
-              className="relative h-full w-full max-w-[600px] will-change-transform"
-            >
+            <div className="relative h-full w-full max-w-[600px]">
               {/* Complete 4-Sided Milled Timber Frame */}
               <div
                 className="relative h-full w-full overflow-hidden"
@@ -1100,8 +1083,8 @@ export function HeroDeskScene() {
             </div>
           </div>
 
-          {/* Mobile Framed 4-Sided Architectural Window (symmetric 2x2 panes, wide left & right panes embracing DAY / NIGHT) */}
-          <div className="pointer-events-none absolute top-2 -right-3 z-10 h-[25.5svh] max-h-[225px] min-h-[178px] w-[66%] max-w-[262px] lg:hidden">
+          {/* Mobile Framed 4-Sided Architectural Window (constant full size before, during, and after scroll) */}
+          <div className="pointer-events-none absolute top-2 -right-3 z-10 h-[225px] w-[66%] max-w-[262px] lg:hidden">
             <div
               className="relative h-full w-full overflow-hidden"
               style={{
@@ -1173,7 +1156,7 @@ export function HeroDeskScene() {
               className="font-mono-tech text-[10px] tracking-[0.2em] uppercase"
               style={{ color: 'var(--ink-primary)', opacity: 0.65 }}
             >
-              06 Shipped Works
+              {FORMATTED_PROJECT_COUNT} Selected Works
             </span>
           </div>
         </div>

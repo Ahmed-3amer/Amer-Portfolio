@@ -2,34 +2,46 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
+import { ProjectOriginBadge } from '@/components/ProjectOriginBadge';
 import { useCvModal } from '@/context/CvModalContext';
 import {
-  PROJECT_CHAPTERS,
+  FORMATTED_PROJECT_COUNT,
+  getActiveProjectOrigins,
+  PROJECT_ORIGIN_META,
   PROJECTS,
-  type ProjectChapterId,
+  type ProjectOrigin,
 } from '@/data/projects';
 
-type ChapterFilter = 'all' | ProjectChapterId;
-
-const FILTER_OPTIONS: { id: ChapterFilter; label: string; count: string }[] = [
-  { id: 'all', label: 'All Works', count: '06' },
-  { id: 'chapter-1', label: 'Ch. I · Operations', count: '02' },
-  { id: 'chapter-2', label: 'Ch. II · Spaces & Commerce', count: '03' },
-  { id: 'chapter-3', label: 'Ch. III · Atmosphere', count: '01' },
-];
+type WorkFilter = 'all' | ProjectOrigin;
 
 export function WorkPage() {
-  const [activeFilter, setActiveFilter] = useState<ChapterFilter>('all');
+  const [activeFilter, setActiveFilter] = useState<WorkFilter>('all');
   const listRef = useRef<HTMLDivElement>(null);
   const { openCvModal } = useCvModal();
 
+  const filterOptions = useMemo(() => {
+    const originEntries = getActiveProjectOrigins();
+    return [
+      {
+        id: 'all' as const,
+        label: 'All Works',
+        count: FORMATTED_PROJECT_COUNT,
+      },
+      ...originEntries.map((entry) => ({
+        id: entry.meta.id,
+        label: entry.meta.filterLabel,
+        count: entry.formattedCount,
+      })),
+    ];
+  }, []);
+
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'all') return PROJECTS;
-    return PROJECTS.filter((project) => project.chapter === activeFilter);
+    return PROJECTS.filter((project) => project.origin === activeFilter);
   }, [activeFilter]);
 
-  const activeChapterMeta = useMemo(
-    () => PROJECT_CHAPTERS.find((c) => c.id === activeFilter),
+  const activeOriginMeta = useMemo(
+    () => (activeFilter === 'all' ? undefined : PROJECT_ORIGIN_META[activeFilter]),
     [activeFilter],
   );
 
@@ -74,7 +86,7 @@ export function WorkPage() {
               className="font-mono-tech text-[11px] font-medium tracking-[0.24em] uppercase"
               style={{ color: 'var(--brass)' }}
             >
-              01 / Complete Archive · 06 Shipped Interfaces
+              01 / Complete Archive · {FORMATTED_PROJECT_COUNT} Projects
             </p>
             <h1
               className="font-display mt-3 text-[clamp(3rem,6.8vw,6.2rem)] leading-[0.94] tracking-[-0.02em]"
@@ -88,20 +100,20 @@ export function WorkPage() {
             className="max-w-md text-base leading-relaxed md:text-lg"
             style={{ color: 'var(--ink-secondary)' }}
           >
-            {activeChapterMeta
-              ? activeChapterMeta.subtitle
-              : 'Every shipped clinical platform, bilingual enterprise website, architectural showcase, and multi-role web application—indexed with live links and full engineering breakdowns.'}
+            {activeOriginMeta
+              ? activeOriginMeta.description
+              : 'Production client platforms, architectural websites, and structured engineering practice builds—indexed with live links and full case studies.'}
           </p>
         </div>
 
-        {/* Interactive Chapter Filter Bar (click-driven, crisp Studio Coral active state) */}
+        {/* Dynamic Origin Filter Bar (automatically scales as new project types are added) */}
         <div
           className="relative z-10 mt-10 flex flex-wrap items-center gap-3 border-t pt-6"
           style={{ borderColor: 'var(--hairline)' }}
           role="tablist"
-          aria-label="Filter projects by narrative chapter"
+          aria-label="Filter projects by origin"
         >
-          {FILTER_OPTIONS.map((option) => {
+          {filterOptions.map((option) => {
             const isActive = activeFilter === option.id;
             return (
               <button
@@ -147,122 +159,115 @@ export function WorkPage() {
           className="divide-y"
           style={{ borderColor: 'var(--hairline)' }}
         >
-          {filteredProjects.map((project) => {
-            const chapter = PROJECT_CHAPTERS.find(
-              (c) => c.id === project.chapter,
-            );
-            return (
-              <article
-                key={project.slug}
-                data-archive-row
-                className="grid w-full grid-cols-1 gap-8 px-6 py-10 md:px-14 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-10"
-                style={{ borderColor: 'var(--hairline)' }}
-              >
-                {/* Crisp Uncropped 16:10 Live Preview Plate */}
-                <div className="lg:col-span-5">
-                  <Link
-                    to={`/work/${project.slug}`}
-                    className="block aspect-16/10 w-full overflow-hidden border"
-                    style={{
-                      borderColor: 'var(--hairline)',
-                      backgroundColor: 'var(--outdoor-secondary)',
-                    }}
-                    aria-label={`Open ${project.title} case study`}
-                  >
-                    <img
-                      src={project.screenshotPath}
-                      alt={`${project.title} live interface preview`}
-                      width={1440}
-                      height={900}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top"
+          {filteredProjects.map((project) => (
+            <article
+              key={project.slug}
+              data-archive-row
+              className="grid w-full grid-cols-1 gap-8 px-6 py-10 md:px-14 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-10"
+              style={{ borderColor: 'var(--hairline)' }}
+            >
+              {/* Crisp Uncropped 16:10 Live Preview Plate */}
+              <div className="lg:col-span-5">
+                <Link
+                  to={`/work/${project.slug}`}
+                  className="block aspect-16/10 w-full overflow-hidden border"
+                  style={{
+                    borderColor: 'var(--hairline)',
+                    backgroundColor: 'var(--outdoor-secondary)',
+                  }}
+                  aria-label={`Open ${project.title} case study`}
+                >
+                  <img
+                    src={project.screenshotPath}
+                    alt={`${project.title} live interface preview`}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </Link>
+              </div>
+
+              {/* Editorial Engineering Metadata & Direct Actions */}
+              <div className="flex flex-col justify-between lg:col-span-7">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p
+                      className="font-mono-tech text-[11px] tracking-[0.2em] uppercase"
+                      style={{ color: 'var(--brass)' }}
+                    >
+                      {project.index} / {project.category}
+                    </p>
+                    <ProjectOriginBadge
+                      origin={project.origin}
+                      label={project.engagement}
                     />
-                  </Link>
-                </div>
-
-                {/* Editorial Engineering Metadata & Direct Actions */}
-                <div className="flex flex-col justify-between lg:col-span-7">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p
-                        className="font-mono-tech text-[11px] tracking-[0.2em] uppercase"
-                        style={{ color: 'var(--brass)' }}
-                      >
-                        {project.index} / {project.category}
-                      </p>
-                      <span
-                        className="font-mono-tech text-[10px] tracking-[0.18em] uppercase"
-                        style={{ color: 'var(--ink-muted)' }}
-                      >
-                        {chapter?.label} · {project.engagement}
-                      </span>
-                    </div>
-
-                    <h2
-                      className="font-identity mt-3 text-[clamp(1.65rem,2.6vw,2.4rem)] leading-[1.1] font-semibold tracking-[-0.025em]"
-                      style={{ color: 'var(--ink-primary)' }}
-                    >
-                      <Link
-                        to={`/work/${project.slug}`}
-                        className="transition-opacity hover:opacity-75"
-                      >
-                        {project.title}
-                      </Link>
-                    </h2>
-
-                    <p
-                      className="mt-3.5 max-w-2xl text-[0.96rem] leading-[1.68]"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      {project.summary}
-                    </p>
-
-                    <p
-                      className="font-mono-tech mt-5 text-[10px] leading-relaxed tracking-[0.14em] uppercase"
-                      style={{ color: 'var(--ink-muted)' }}
-                    >
-                      {project.technologies.slice(0, 8).join(' · ')}
-                    </p>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <h2
+                    className="font-identity mt-3 text-[clamp(1.65rem,2.6vw,2.4rem)] leading-[1.1] font-semibold tracking-[-0.025em]"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
                     <Link
                       to={`/work/${project.slug}`}
-                      className="font-mono-tech surface-transition inline-flex items-center gap-2.5 border px-5 py-3 text-[11px] tracking-[0.18em] uppercase hover:opacity-85"
-                      style={{
-                        backgroundColor: 'var(--ink-primary)',
-                        color: 'var(--paper-primary)',
-                        borderColor: 'var(--ink-primary)',
-                      }}
+                      className="transition-opacity hover:opacity-75"
                     >
-                      <span>Read Case Study</span>
-                      <ArrowRight size={13} strokeWidth={1.7} aria-hidden="true" />
+                      {project.title}
                     </Link>
+                  </h2>
 
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono-tech surface-transition inline-flex items-center gap-1.5 border-b pb-1 text-[11px] tracking-[0.18em] uppercase hover:opacity-75"
-                      style={{
-                        color: 'var(--ink-primary)',
-                        borderColor: 'var(--brass)',
-                      }}
-                    >
-                      <span>Live Site</span>
-                      <ArrowUpRight
-                        size={13}
-                        strokeWidth={1.7}
-                        style={{ color: 'var(--brass)' }}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
+                  <p
+                    className="mt-3.5 max-w-2xl text-[0.96rem] leading-[1.68]"
+                    style={{ color: 'var(--ink-secondary)' }}
+                  >
+                    {project.summary}
+                  </p>
+
+                  <p
+                    className="font-mono-tech mt-5 text-[10px] leading-relaxed tracking-[0.14em] uppercase"
+                    style={{ color: 'var(--ink-muted)' }}
+                  >
+                    {project.technologies.slice(0, 8).join(' · ')}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
+
+                <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="font-mono-tech surface-transition inline-flex items-center gap-2.5 border px-5 py-3 text-[11px] tracking-[0.18em] uppercase hover:opacity-85"
+                    style={{
+                      backgroundColor: 'var(--ink-primary)',
+                      color: 'var(--paper-primary)',
+                      borderColor: 'var(--ink-primary)',
+                    }}
+                  >
+                    <span>Read Case Study</span>
+                    <ArrowRight size={13} strokeWidth={1.7} aria-hidden="true" />
+                  </Link>
+
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-tech surface-transition inline-flex items-center gap-1.5 border-b pb-1 text-[11px] tracking-[0.18em] uppercase hover:opacity-75"
+                    style={{
+                      color: 'var(--ink-primary)',
+                      borderColor: 'var(--brass)',
+                    }}
+                  >
+                    <span>Live Site</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.7}
+                      style={{ color: 'var(--brass)' }}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

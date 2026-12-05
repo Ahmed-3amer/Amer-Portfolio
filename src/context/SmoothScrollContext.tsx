@@ -12,6 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface SmoothScrollContextValue {
   stopScroll: () => void;
@@ -61,9 +62,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    // Debounced ScrollTrigger recalculation on viewport resize / mobile orientation switch
+    // Debounced ScrollTrigger recalculation on real viewport resize / orientation change
+    // (ignores mobile address-bar height-only changes so pinned scenes and windows never jump)
+    let lastWidth = window.innerWidth;
     let resizeTimer: number | undefined;
     const handleResize = () => {
+      const currentWidth = window.innerWidth;
+      if (currentWidth < 1024 && Math.abs(currentWidth - lastWidth) < 2) {
+        return;
+      }
+      lastWidth = currentWidth;
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         ScrollTrigger.refresh();

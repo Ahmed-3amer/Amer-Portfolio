@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ProjectOriginBadge } from '@/components/ProjectOriginBadge';
 import {
+  FORMATTED_PROJECT_COUNT,
   getNextProject,
   getProjectBySlug,
-  PROJECT_CHAPTERS,
 } from '@/data/projects';
 
 export function ProjectDetailPage() {
@@ -108,7 +109,6 @@ export function ProjectDetailPage() {
     return <Navigate to="/work" replace />;
   }
 
-  const chapter = PROJECT_CHAPTERS.find((c) => c.id === project.chapter);
   const nextProject = getNextProject(project.slug);
   const displayDomain = project.liveUrl
     .replace(/^https?:\/\//, '')
@@ -144,12 +144,25 @@ export function ProjectDetailPage() {
               <span>Back to Work Index</span>
             </Link>
 
-            <span
-              className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
-              style={{ color: 'var(--brass)' }}
-            >
-              {chapter?.label} · {project.index} / 06 · {project.engagement}
-            </span>
+            <div className="flex items-center gap-3">
+              <ProjectOriginBadge
+                origin={project.origin}
+                label={project.engagement}
+              />
+              <span
+                aria-hidden="true"
+                className="text-[10px]"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                ·
+              </span>
+              <span
+                className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
+                style={{ color: 'var(--brass)' }}
+              >
+                {project.index} / {FORMATTED_PROJECT_COUNT}
+              </span>
+            </div>
           </div>
 
           <h1
@@ -255,7 +268,7 @@ export function ProjectDetailPage() {
                   Role
                 </dt>
                 <dd style={{ color: 'var(--ink-primary)' }}>
-                  Frontend Developer
+                  {project.role}
                 </dd>
               </div>
               <div
@@ -404,7 +417,7 @@ export function ProjectDetailPage() {
               className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
               style={{ color: 'var(--brass)' }}
             >
-              Next Case Study · {nextProject.index} / 06
+              Next Case Study · {nextProject.index} / {FORMATTED_PROJECT_COUNT}
             </p>
             <h2
               className="font-identity mt-3 text-[clamp(1.7rem,3vw,2.75rem)] leading-tight font-semibold tracking-[-0.025em]"

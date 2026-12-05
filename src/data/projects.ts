@@ -1,21 +1,32 @@
-export type ProjectChapterId = 'chapter-1' | 'chapter-2' | 'chapter-3';
+export type ProjectOrigin = 'client' | 'practice' | 'product' | 'open-source';
 
-export interface ProjectChapter {
-  id: ProjectChapterId;
-  roman: string;
+export type ProjectDiscipline =
+  | 'frontend'
+  | 'fullstack'
+  | 'backend'
+  | 'ui-ux';
+
+export interface ProjectOriginMeta {
+  id: ProjectOrigin;
   label: string;
-  title: string;
-  subtitle: string;
+  pluralLabel: string;
+  filterLabel: string;
+  description: string;
+  indicator: 'solid' | 'ring';
 }
 
-export interface Project {
+export interface ProjectInput {
   slug: string;
-  index: string;
-  chapter: ProjectChapterId;
+  origin: ProjectOrigin;
+  discipline: ProjectDiscipline;
+  role?: string;
   title: string;
   shortTitle: string;
   category: string;
+  /** Specific truthful context (e.g. "Client Work", "Team Practice Build", "Practice Build") */
   engagement: string;
+  /** Ultra-concise 1-line description (under 10 words) for sky showcase */
+  shortCaption: string;
   liveUrl: string;
   screenshotPath: string;
   summary: string;
@@ -24,42 +35,101 @@ export interface Project {
   technologies: string[];
 }
 
-export const PROJECT_CHAPTERS: ProjectChapter[] = [
-  {
-    id: 'chapter-1',
-    roman: 'I',
-    label: 'Chapter I',
-    title: 'Systems Built for Real Operations',
-    subtitle:
-      'Production-grade platforms engineered for clinical laboratories and bilingual medical distribution.',
-  },
-  {
-    id: 'chapter-2',
-    roman: 'II',
-    label: 'Chapter II',
-    title: 'Digital Spaces & Commerce',
-    subtitle:
-      'Architectural studios, personal folios, and multi-role commerce shaped around structure and clarity.',
-  },
-  {
-    id: 'chapter-3',
-    roman: 'III',
-    label: 'Chapter III',
-    title: 'Atmosphere & Craft',
-    subtitle:
-      'A focused interface connecting live atmospheric conditions back to the sky outside the studio window.',
-  },
-];
+export interface Project extends ProjectInput {
+  /** Auto-generated 2-digit index ("01", "02", ...) so reordering or adding projects never requires manual renumbering */
+  index: string;
+  role: string;
+}
 
-export const PROJECTS: Project[] = [
+export const PROJECT_ORIGIN_META: Record<ProjectOrigin, ProjectOriginMeta> = {
+  client: {
+    id: 'client',
+    label: 'Client Work',
+    pluralLabel: 'Client Work',
+    filterLabel: 'Client Work',
+    description:
+      'Production platforms and corporate websites built and shipped for real clients.',
+    indicator: 'solid',
+  },
+  practice: {
+    id: 'practice',
+    label: 'Practice Build',
+    pluralLabel: 'Practice Builds',
+    filterLabel: 'Practice Builds',
+    description:
+      'Collaborative and self-directed engineering builds developed during structured training.',
+    indicator: 'ring',
+  },
+  product: {
+    id: 'product',
+    label: 'Product',
+    pluralLabel: 'Products',
+    filterLabel: 'Products',
+    description: 'Independent software products designed and built end-to-end.',
+    indicator: 'solid',
+  },
+  'open-source': {
+    id: 'open-source',
+    label: 'Open Source',
+    pluralLabel: 'Open Source',
+    filterLabel: 'Open Source',
+    description: 'Public tools, libraries, and open-source contributions.',
+    indicator: 'ring',
+  },
+};
+
+/**
+ * Single source of truth for all portfolio projects.
+ * Adding, removing, or reordering entries automatically updates:
+ * - Sky 3D semicircle count, angles, and scroll pacing
+ * - Auto-numbered indices ("01", "02", ...)
+ * - Work index dynamic origin filters & counts
+ * - Next Case Study links
+ */
+const RAW_PROJECTS: ProjectInput[] = [
+  {
+    slug: 'solution-group',
+    origin: 'client',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
+    title: 'Solution Group Website',
+    shortTitle: 'Solution Group',
+    category: 'Architectural & Engineering Office',
+    engagement: 'Client Work',
+    shortCaption:
+      'Corporate website for an architectural and engineering office.',
+    liveUrl: 'https://www.sgsbe.com/',
+    screenshotPath: '/images/projects/solution-group.webp',
+    summary:
+      'A responsive corporate website for an architectural and engineering office featuring a project showcase slider, smooth on-scroll transitions, and direct EmailJS inquiry handling.',
+    narrativeRole:
+      'Structured to showcase engineering capabilities and built projects in a calm, accessible layout.',
+    highlights: [
+      'Responsive multi-section corporate layout adapted across mobile, tablet, and desktop.',
+      'Interactive project carousel paired with restrained scroll-triggered reveals.',
+      'Functional contact workflow integrated directly via EmailJS.',
+    ],
+    technologies: [
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Bootstrap',
+      'Owl Carousel',
+      'AOS',
+      'EmailJS',
+    ],
+  },
   {
     slug: 'makkah-lab',
-    index: '01',
-    chapter: 'chapter-1',
+    origin: 'client',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
     title: 'Makkah Lab — Laboratory Information System (LIS)',
     shortTitle: 'Makkah Lab (LIS)',
     category: 'Clinical Healthcare System',
-    engagement: 'Client Project',
+    engagement: 'Client Work',
+    shortCaption:
+      'Clinical lab platform for workflows, validation, and reports.',
     liveUrl: 'https://makka-lab.vercel.app/',
     screenshotPath: '/images/projects/makkah-lab.webp',
     summary:
@@ -97,12 +167,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'patron-medical-group',
-    index: '02',
-    chapter: 'chapter-1',
+    origin: 'client',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
     title: 'Patron Medical Group',
     shortTitle: 'Patron Medical Group',
     category: 'Enterprise Corporate Platform',
-    engagement: 'Client Project',
+    engagement: 'Client Work',
+    shortCaption:
+      'Bilingual Arabic/English platform for a medical equipment distributor.',
     liveUrl: 'https://patronmg.com/',
     screenshotPath: '/images/projects/patron-medical-group.webp',
     summary:
@@ -128,42 +201,16 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: 'solution-group',
-    index: '03',
-    chapter: 'chapter-2',
-    title: 'Solution Group Website',
-    shortTitle: 'Solution Group',
-    category: 'Architectural & Engineering Office',
-    engagement: 'Client Project',
-    liveUrl: 'https://www.sgsbe.com/',
-    screenshotPath: '/images/projects/solution-group.webp',
-    summary:
-      'A responsive corporate website for an architectural and engineering office featuring a project showcase slider, smooth on-scroll transitions, and direct EmailJS inquiry handling.',
-    narrativeRole:
-      'Structured to showcase engineering capabilities and built projects in a calm, accessible layout.',
-    highlights: [
-      'Responsive multi-section corporate layout adapted across mobile, tablet, and desktop.',
-      'Interactive project carousel paired with restrained scroll-triggered reveals.',
-      'Functional contact workflow integrated directly via EmailJS.',
-    ],
-    technologies: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'Bootstrap',
-      'Owl Carousel',
-      'AOS',
-      'EmailJS',
-    ],
-  },
-  {
     slug: 'mahmoud-fayed-architect',
-    index: '04',
-    chapter: 'chapter-2',
-    title: 'Mahmoud Fayed — Architect Portfolio',
+    origin: 'client',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
+    title: 'Architect Portfolio',
     shortTitle: 'Architect Portfolio',
     category: 'Architectural Portfolio',
-    engagement: 'Client Project',
+    engagement: 'Client Work',
+    shortCaption:
+      'Lightweight visual portfolio showcasing an architect’s built work.',
     liveUrl: 'https://mahmoud-fayed-portfolio.vercel.app/',
     screenshotPath: '/images/projects/mahmoud-fayed-architect.webp',
     summary:
@@ -178,12 +225,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'exclusive-ecommerce',
-    index: '05',
-    chapter: 'chapter-2',
+    origin: 'practice',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
     title: 'Exclusive Multi-Actor E-commerce',
     shortTitle: 'Exclusive E-commerce',
     category: 'Multi-Role Web Application',
-    engagement: 'Team Build',
+    engagement: 'Team Practice Build',
+    shortCaption:
+      'Multi-role storefront and admin dashboard in pure JavaScript.',
     liveUrl: 'https://e-commerce-website-pure-js.vercel.app/',
     screenshotPath: '/images/projects/exclusive-ecommerce.webp',
     summary:
@@ -209,18 +259,21 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'weather-app',
-    index: '06',
-    chapter: 'chapter-3',
+    origin: 'practice',
+    discipline: 'frontend',
+    role: 'Frontend Developer',
     title: 'Weather App',
     shortTitle: 'Weather App',
     category: 'Atmospheric Forecast Interface',
-    engagement: 'Featured Build',
+    engagement: 'Practice Build',
+    shortCaption:
+      'Real-time location weather forecast interface with live API.',
     liveUrl: 'https://ahmed-3amer.github.io/weather-app/',
     screenshotPath: '/images/projects/weather-app.webp',
     summary:
       'A real-time weather forecast interface driven by location search, presenting atmospheric data through a custom visual layout.',
     narrativeRole:
-      'Closes the studio journey by echoing the live sky, clouds, and changing light just outside the window.',
+      'Focuses on live atmospheric forecast data and fast location-driven lookups in a clean responsive layout.',
     highlights: [
       'Instant location-based search fetching real-time multi-day weather forecasts.',
       'Custom visual forecast layout designed for quick readability across screen sizes.',
@@ -234,6 +287,43 @@ export const PROJECTS: Project[] = [
     ],
   },
 ];
+
+export function formatProjectCount(count: number): string {
+  return String(count).padStart(2, '0');
+}
+
+export const PROJECTS: Project[] = RAW_PROJECTS.map((project, idx) => ({
+  ...project,
+  index: formatProjectCount(idx + 1),
+  role: project.role ?? 'Frontend Developer',
+}));
+
+export const PROJECT_COUNT = PROJECTS.length;
+export const FORMATTED_PROJECT_COUNT = formatProjectCount(PROJECT_COUNT);
+
+export interface OriginSummary {
+  meta: ProjectOriginMeta;
+  count: number;
+  formattedCount: string;
+}
+
+/**
+ * Returns only origins that currently exist in PROJECTS, preserving canonical display order.
+ * Automatically scales as new project types (e.g., product, open-source) are added.
+ */
+export function getActiveProjectOrigins(): OriginSummary[] {
+  const order: ProjectOrigin[] = ['client', 'practice', 'product', 'open-source'];
+  return order
+    .map((originId) => {
+      const count = PROJECTS.filter((p) => p.origin === originId).length;
+      return {
+        meta: PROJECT_ORIGIN_META[originId],
+        count,
+        formattedCount: formatProjectCount(count),
+      };
+    })
+    .filter((entry) => entry.count > 0);
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);

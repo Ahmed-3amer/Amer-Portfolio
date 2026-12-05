@@ -57,6 +57,14 @@
   --window-shadow-tint: rgba(125, 105, 85, 0.18);
   --desk-lamp-glow: rgba(255, 244, 222, 0.08);
   --lamp-pool: rgba(255, 238, 206, 0);
+
+  /* Open Sky Showcase Depth & Legibility */
+  --sky-caption-scrim: rgba(235, 241, 246, 0.62);
+  --sky-card-border: rgba(26, 24, 22, 0.16);
+  --sky-card-active-border: rgba(26, 24, 22, 0.28);
+  --sky-card-shadow: rgba(26, 36, 48, 0.22);
+  --sky-card-active-shadow: rgba(20, 30, 42, 0.34);
+  --sky-aerial-veil: rgba(226, 234, 240, 0.72);
 }
 
 [data-theme='night'] {
@@ -112,4 +120,12 @@
   --window-shadow-tint: rgba(8, 11, 16, 0.48);
   --desk-lamp-glow: rgba(226, 178, 112, 0.11);
   --lamp-pool: rgba(214, 166, 102, 0.13);
+
+  /* Open Sky Showcase Depth & Legibility */
+  --sky-caption-scrim: rgba(15, 20, 30, 0.64);
+  --sky-card-border: rgba(242, 239, 233, 0.15);
+  --sky-card-active-border: rgba(242, 239, 233, 0.34);
+  --sky-card-shadow: rgba(0, 0, 0, 0.48);
+  --sky-card-active-shadow: rgba(0, 0, 0, 0.7);
+  --sky-aerial-veil: rgba(18, 24, 36, 0.76);
 }

@@ -3,9 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CorrespondenceScene } from '@/components/home/CorrespondenceScene';
 import { HeroDeskScene } from '@/components/home/HeroDeskScene';
 import { OpeningNoteScene } from '@/components/home/OpeningNoteScene';
-import { OutdoorWorkScene } from '@/components/home/OutdoorWorkScene';
 import { StudioCraftScene } from '@/components/home/StudioCraftScene';
-import { WindowPortalScene } from '@/components/home/WindowPortalScene';
+import { WindowSkyShowcase } from '@/components/home/WindowSkyShowcase';
 
 export function HomePage() {
   useEffect(() => {
@@ -24,11 +23,8 @@ export function HomePage() {
       <HeroDeskScene />
       <OpeningNoteScene />
 
-      {/* Signature Portal: Camera Pushes Through the Architectural Window */}
-      <WindowPortalScene />
-
-      {/* Act II: Outdoor Architectural Space — All 6 Projects across 3 Narrative Chapters */}
-      <OutdoorWorkScene />
+      {/* Act II: Stepping Through the Window into the Open Sky 3D Project Semicircle */}
+      <WindowSkyShowcase />
 
       {/* Act III: Calm Return to the Wooden Studio Desk — Principles, Craft & Direct Correspondence */}
       <StudioCraftScene />
