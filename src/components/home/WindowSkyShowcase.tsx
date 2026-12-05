@@ -120,52 +120,58 @@ export function WindowSkyShowcase() {
     return () => window.removeEventListener('resize', handleResize);
   }, [applyArcPoses, projectCount]);
 
-  // Unified GSAP ScrollTrigger: Window Push-Through -> Open Sky Convex 3D Semicircle -> Return to Studio
+  // Unified responsive GSAP ScrollTrigger: Window Push-Through -> Open Sky Convex 3D Semicircle -> Return to Studio
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    setReducedMotion(prefersReducedMotion);
+    const mm = gsap.matchMedia();
 
-    if (prefersReducedMotion) {
-      if (wallAssemblyRef.current) {
-        wallAssemblyRef.current.style.opacity = '0';
-        wallAssemblyRef.current.style.visibility = 'hidden';
-      }
-      if (skyHeaderRef.current) {
-        skyHeaderRef.current.style.opacity = '1';
-        skyHeaderRef.current.style.visibility = 'visible';
-      }
-      if (arcStageRef.current) {
-        arcStageRef.current.style.opacity = '1';
-        arcStageRef.current.style.visibility = 'visible';
-      }
-      if (skyCaptionRef.current) {
-        skyCaptionRef.current.style.opacity = '1';
-        skyCaptionRef.current.style.visibility = 'visible';
-      }
-      applyArcPoses(0, metricsRef.current);
-      return;
-    }
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px)',
+        isMobile: '(max-width: 767px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        if (!triggerRef.current) return;
 
-    const isMobile = window.innerWidth < 768;
+        const { isMobile = false, reduceMotion = false } =
+          context.conditions ?? {};
+        setReducedMotion(reduceMotion);
 
-    // Dynamically scaled scroll pacing based on project count
-    const windowPhaseVh = isMobile ? 88 : 118;
-    const revealPhaseVh = isMobile ? 34 : 44;
-    const arcPhaseVh = maxStep * (isMobile ? 64 : 78);
-    const exitHoldVh = isMobile ? 28 : 38;
-    const totalScrollVh =
-      windowPhaseVh + revealPhaseVh + arcPhaseVh + exitHoldVh;
+        if (reduceMotion) {
+          if (wallAssemblyRef.current) {
+            wallAssemblyRef.current.style.opacity = '0';
+            wallAssemblyRef.current.style.visibility = 'hidden';
+          }
+          if (skyHeaderRef.current) {
+            skyHeaderRef.current.style.opacity = '1';
+            skyHeaderRef.current.style.visibility = 'visible';
+          }
+          if (arcStageRef.current) {
+            arcStageRef.current.style.opacity = '1';
+            arcStageRef.current.style.visibility = 'visible';
+          }
+          if (skyCaptionRef.current) {
+            skyCaptionRef.current.style.opacity = '1';
+            skyCaptionRef.current.style.visibility = 'visible';
+          }
+          applyArcPoses(activeFloatRef.current, metricsRef.current);
+          return;
+        }
 
-    const revealStart = windowPhaseVh / totalScrollVh;
-    const arcStart = (windowPhaseVh + revealPhaseVh) / totalScrollVh;
-    const arcEnd = (windowPhaseVh + revealPhaseVh + arcPhaseVh) / totalScrollVh;
+        // Dynamically scaled scroll pacing based on project count
+        const windowPhaseVh = isMobile ? 88 : 118;
+        const revealPhaseVh = isMobile ? 34 : 44;
+        const arcPhaseVh = maxStep * (isMobile ? 64 : 78);
+        const exitHoldVh = isMobile ? 28 : 38;
+        const totalScrollVh =
+          windowPhaseVh + revealPhaseVh + arcPhaseVh + exitHoldVh;
 
-    phaseRangeRef.current = { arcStart, arcEnd };
+        const revealStart = windowPhaseVh / totalScrollVh;
+        const arcStart = (windowPhaseVh + revealPhaseVh) / totalScrollVh;
+        const arcEnd =
+          (windowPhaseVh + revealPhaseVh + arcPhaseVh) / totalScrollVh;
 
-    const ctx = gsap.context(() => {
-      if (!triggerRef.current) return;
+        phaseRangeRef.current = { arcStart, arcEnd };
 
       // Initial hidden state (autoAlpha disables clicks/focus while still inside the window)
       gsap.set([skyHeaderRef.current, skyCaptionRef.current], {
@@ -339,11 +345,17 @@ export function WindowSkyShowcase() {
           arcEnd,
         );
       }
-    }, triggerRef);
+
+        return () => {
+          scrollTriggerRef.current = null;
+        };
+      },
+      triggerRef,
+    );
 
     return () => {
       scrollTriggerRef.current = null;
-      ctx.revert();
+      mm.revert();
     };
   }, [applyArcPoses, maxStep, projectCount]);
 

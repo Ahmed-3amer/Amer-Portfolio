@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ArrowRight, Download, FileText } from 'lucide-react';
 import { useCvModal } from '@/context/CvModalContext';
 import { ABOUT_CONTENT, PROFILE } from '@/data/profile';
+import { FORMATTED_PROJECT_COUNT } from '@/data/projects';
 
 export function AboutPage() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -70,8 +71,8 @@ export function AboutPage() {
           >
             <span>{PROFILE.name}</span>
             <span style={{ color: 'var(--brass)' }}>{PROFILE.role}</span>
-            <span>06 Shipped Works</span>
-            <span>React · Next.js · TypeScript</span>
+            <span>{FORMATTED_PROJECT_COUNT} Selected Works</span>
+            <span>{PROFILE.primaryStack.join(' · ')}</span>
           </div>
         </div>
       </header>
@@ -201,9 +202,14 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Part 3: Core Craft & Tools (3 Verified Pillars, Zero Fake Percentages) */}
+        {/* Part 3: Core Craft & Tools (adapts cleanly to 2, 3, 4+ groups as skills/specializations grow) */}
         <div
-          className="grid w-full grid-cols-1 divide-y lg:grid-cols-3 lg:divide-x lg:divide-y-0"
+          className={`grid w-full grid-cols-1 divide-y lg:divide-x ${
+            ABOUT_CONTENT.craftGroups.length === 4 ||
+            ABOUT_CONTENT.craftGroups.length === 2
+              ? 'lg:grid-cols-2'
+              : 'lg:grid-cols-3 lg:divide-y-0'
+          }`}
           style={{ borderColor: 'var(--hairline)' }}
         >
           {ABOUT_CONTENT.craftGroups.map((group, idx) => (

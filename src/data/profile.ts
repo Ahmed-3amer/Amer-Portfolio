@@ -30,6 +30,7 @@ export const PROFILE = {
   name: 'Ahmed Amer',
   fullName: 'Ahmed Mohamed Amer',
   role: 'Frontend Developer',
+  primaryStack: ['React', 'Next.js', 'TypeScript'] as readonly string[],
   heroHeadline: 'Interfaces built with structure, clarity, and quiet precision.',
   heroIntro:
     'I turn ideas and everyday workflows into clear, responsive web experiences that feel natural from the very first click.',

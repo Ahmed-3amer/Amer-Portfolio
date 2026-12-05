@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Download, FileText, X } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, X } from 'lucide-react';
 import { useCvModal } from '@/context/CvModalContext';
 import { PROFILE } from '@/data/profile';
 
@@ -23,7 +23,12 @@ export function CvModal() {
 
     window.addEventListener('keydown', handleKeyDown);
 
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     const ctx = gsap.context(() => {
+      if (prefersReducedMotion) return;
       if (scrimRef.current) {
         gsap.fromTo(
           scrimRef.current,
@@ -96,7 +101,7 @@ export function CvModal() {
             <a
               href={PROFILE.cv.pdfUrl}
               download={PROFILE.cv.pdfFileName}
-              className="font-mono-tech surface-transition inline-flex items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.12em] uppercase hover:opacity-80"
+              className="font-mono-tech surface-transition hidden items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.12em] uppercase hover:opacity-80 sm:inline-flex"
               style={{
                 backgroundColor: 'var(--ink-primary)',
                 color: 'var(--paper-primary)',
@@ -110,7 +115,7 @@ export function CvModal() {
             <a
               href={PROFILE.cv.docxUrl}
               download={PROFILE.cv.docxFileName}
-              className="font-mono-tech surface-transition inline-flex items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.12em] uppercase hover:opacity-80"
+              className="font-mono-tech surface-transition hidden items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.12em] uppercase hover:opacity-80 sm:inline-flex"
               style={{
                 backgroundColor: 'var(--paper-secondary)',
                 color: 'var(--ink-primary)',
@@ -136,15 +141,97 @@ export function CvModal() {
           </div>
         </header>
 
+        {/* Desktop: Full embedded PDF viewer */}
         <div
-          className="relative flex-1 overflow-hidden"
+          className="relative hidden flex-1 overflow-hidden sm:block"
           style={{ backgroundColor: 'var(--paper-secondary)' }}
         >
           <iframe
             src={`${PROFILE.cv.pdfUrl}#view=FitH&toolbar=0&navpanes=0`}
-            title="Ahmed Mohamed Amer Curriculum Vitae Preview"
+            title={`${PROFILE.fullName} Curriculum Vitae Preview`}
             className="h-full w-full border-0"
           />
+        </div>
+
+        {/* Mobile: Native PDF open & direct downloads (avoids broken mobile iframe PDF scrolling) */}
+        <div
+          className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center sm:hidden"
+          style={{ backgroundColor: 'var(--paper-secondary)' }}
+        >
+          <div
+            className="archival-paper paper-elevation w-full max-w-sm border p-7"
+            style={{ borderColor: 'var(--hairline)' }}
+          >
+            <p
+              className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
+              style={{ color: 'var(--brass)' }}
+            >
+              {PROFILE.role} · CV
+            </p>
+            <h3
+              className="font-display mt-2 text-3xl leading-snug"
+              style={{ color: 'var(--ink-primary)' }}
+            >
+              {PROFILE.fullName}
+            </h3>
+            <p
+              className="mt-3 text-sm leading-relaxed"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              Open the full formatted PDF in your device viewer for smooth
+              zooming and scrolling, or download a copy directly.
+            </p>
+
+            <div className="mt-6 flex flex-col gap-3">
+              <a
+                href={PROFILE.cv.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono-tech surface-transition inline-flex w-full items-center justify-center gap-2 border px-4 py-3 text-[11px] tracking-[0.16em] uppercase hover:opacity-85"
+                style={{
+                  backgroundColor: 'var(--ink-primary)',
+                  color: 'var(--paper-primary)',
+                  borderColor: 'var(--ink-primary)',
+                }}
+              >
+                <span>Open PDF Full View</span>
+                <ArrowUpRight
+                  size={14}
+                  strokeWidth={1.75}
+                  style={{ color: 'var(--brass)' }}
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={PROFILE.cv.pdfUrl}
+                download={PROFILE.cv.pdfFileName}
+                className="font-mono-tech surface-transition inline-flex w-full items-center justify-center gap-2 border px-4 py-2.5 text-[11px] tracking-[0.15em] uppercase hover:opacity-80"
+                style={{
+                  backgroundColor: 'var(--paper-secondary)',
+                  color: 'var(--ink-primary)',
+                  borderColor: 'var(--hairline)',
+                }}
+              >
+                <Download size={13} strokeWidth={1.7} aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
+
+              <a
+                href={PROFILE.cv.docxUrl}
+                download={PROFILE.cv.docxFileName}
+                className="font-mono-tech surface-transition inline-flex w-full items-center justify-center gap-2 border px-4 py-2.5 text-[11px] tracking-[0.15em] uppercase hover:opacity-80"
+                style={{
+                  backgroundColor: 'var(--paper-secondary)',
+                  color: 'var(--ink-primary)',
+                  borderColor: 'var(--hairline)',
+                }}
+              >
+                <Download size={13} strokeWidth={1.7} aria-hidden="true" />
+                <span>Download Word (.docx)</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

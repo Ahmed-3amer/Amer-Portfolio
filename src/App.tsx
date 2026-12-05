@@ -1,24 +1,14 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { PageTransition } from '@/components/PageTransition';
 import { StudioShell } from '@/components/StudioShell';
 import { HomePage } from '@/pages/HomePage';
-
-// Lazy-load secondary routes so initial Home Page bundle stays lean and fast
-const WorkPage = lazy(() =>
-  import('@/pages/WorkPage').then((m) => ({ default: m.WorkPage })),
-);
-const ProjectDetailPage = lazy(() =>
-  import('@/pages/ProjectDetailPage').then((m) => ({
-    default: m.ProjectDetailPage,
-  })),
-);
-const AboutPage = lazy(() =>
-  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })),
-);
-const ContactPage = lazy(() =>
-  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })),
-);
+import {
+  AboutPage,
+  ContactPage,
+  ProjectDetailPage,
+  WorkPage,
+} from '@/routeLoaders';
 
 export default function App() {
   return (

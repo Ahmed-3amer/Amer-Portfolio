@@ -102,7 +102,7 @@ export function OpeningNoteScene() {
             >
               Studio Practice
               <br />
-              React · Next.js · TypeScript
+              {PROFILE.primaryStack.join(' · ')}
             </p>
           </div>
 

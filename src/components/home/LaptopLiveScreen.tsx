@@ -1,4 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react';
+import { FORMATTED_PROJECT_COUNT, PROJECT_COUNT } from '@/data/projects';
 
 export interface LaptopLiveScreenHandles {
   screenRoot: HTMLDivElement | null;
@@ -183,7 +184,7 @@ export const LaptopLiveScreen = forwardRef<LaptopLiveScreenHandles>(
                   <span className="text-[#E36D47]">&lt;Works</span>{' '}
                   <span className="text-[#7FB2E6]">count</span>
                   <span className="text-[#ECE9E2]">=</span>
-                  <span className="text-[#E6B97A]">{'{6}'}</span>
+                  <span className="text-[#E6B97A]">{`{${PROJECT_COUNT}}`}</span>
                   <span className="text-[#E36D47]"> /&gt;</span>
                   <span
                     ref={caretRef}
@@ -299,7 +300,7 @@ export const LaptopLiveScreen = forwardRef<LaptopLiveScreenHandles>(
                 ref={statusReadyRef}
                 className="hero-staged absolute right-0 whitespace-nowrap text-[#82C29E]"
               >
-                ✓ ready · 06 works
+                ✓ ready · {FORMATTED_PROJECT_COUNT} works
               </span>
             </div>
           </div>

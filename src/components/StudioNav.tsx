@@ -17,10 +17,37 @@ export function StudioNav() {
   const { openCvModal } = useCvModal();
   const { stopScroll, startScroll } = useSmoothScroll();
 
-  useEffect(() => {
+  const closeMobileMenu = () => {
     setMobileOpen(false);
     startScroll();
-  }, [pathname, startScroll]);
+  };
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Lock background touch scroll & handle Escape key while mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        startScroll();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (!document.querySelector('[aria-modal="true"]')) {
+        document.body.style.overflow = previousOverflow;
+      }
+    };
+  }, [mobileOpen, startScroll]);
 
   const toggleMobileMenu = () => {
     setMobileOpen((prev) => {
@@ -125,7 +152,7 @@ export function StudioNav() {
           <div className="flex flex-col">
             <NavLink
               to="/"
-              onClick={() => setMobileOpen(false)}
+              onClick={closeMobileMenu}
               className="font-mono-tech flex items-baseline justify-between border-b py-4 text-sm font-medium tracking-[0.22em] uppercase"
               style={({ isActive }) => ({
                 borderColor: 'var(--hairline)',
@@ -141,7 +168,7 @@ export function StudioNav() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobileMenu}
                 className="font-mono-tech flex items-baseline justify-between border-b py-4 text-sm font-medium tracking-[0.22em] uppercase"
                 style={({ isActive }) => ({
                   borderColor: 'var(--hairline)',

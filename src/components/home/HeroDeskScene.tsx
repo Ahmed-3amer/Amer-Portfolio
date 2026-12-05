@@ -49,28 +49,33 @@ export function HeroDeskScene() {
   const { scrollTo } = useSmoothScroll();
 
   useLayoutEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    const mm = gsap.matchMedia();
 
-    if (prefersReducedMotion) {
-      if (introCueRef.current) introCueRef.current.style.opacity = '0';
-      if (deskStackRef.current) deskStackRef.current.style.opacity = '0';
-      if (lampBeamRef.current) lampBeamRef.current.style.opacity = '1';
-      if (deskShadowRef.current) deskShadowRef.current.style.opacity = '1';
-      const screen = liveScreenRef.current;
-      if (screen) {
-        if (screen.statusBuilding) screen.statusBuilding.style.opacity = '0';
-        if (screen.statusReady) screen.statusReady.style.opacity = '1';
-        if (screen.nightGlow) screen.nightGlow.style.opacity = '1';
-      }
-      return;
-    }
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        isMobile: '(max-width: 1023px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        if (!sectionRef.current) return;
+        const { isMobile = false, reduceMotion = false } =
+          context.conditions ?? {};
 
-    const isMobile = window.innerWidth < 1024;
-
-    const ctx = gsap.context(() => {
-      if (!sectionRef.current) return;
+        if (reduceMotion) {
+          if (introCueRef.current) introCueRef.current.style.opacity = '0';
+          if (deskStackRef.current) deskStackRef.current.style.opacity = '0';
+          if (lampBeamRef.current) lampBeamRef.current.style.opacity = '1';
+          if (deskShadowRef.current) deskShadowRef.current.style.opacity = '1';
+          const screen = liveScreenRef.current;
+          if (screen) {
+            if (screen.statusBuilding)
+              screen.statusBuilding.style.opacity = '0';
+            if (screen.statusReady) screen.statusReady.style.opacity = '1';
+            if (screen.nightGlow) screen.nightGlow.style.opacity = '1';
+          }
+          return;
+        }
 
       // Crisp 1.15s Opening Choreography at scrollY = 0 (runs cleanly after zero-FOUC first paint)
       const introTl = gsap.timeline({
@@ -263,7 +268,7 @@ export function HeroDeskScene() {
         );
       }
 
-      if (shadowPlateRef.current) {
+      if (shadowPlateRef.current && !isMobile) {
         tl.fromTo(
           shadowPlateRef.current,
           { x: 0, y: 0 },
@@ -617,10 +622,12 @@ export function HeroDeskScene() {
           0.8,
         );
       }
-    }, sectionRef);
+      },
+      sectionRef,
+    );
 
     return () => {
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -634,7 +641,7 @@ export function HeroDeskScene() {
       <div
         ref={shadowPlateRef}
         aria-hidden="true"
-        className="window-cast-shadow will-change-transform"
+        className="window-cast-shadow lg:will-change-transform"
       />
 
       {/* Grounded warm ambient desk-lamp layer (NIGHT mode base warmth) */}

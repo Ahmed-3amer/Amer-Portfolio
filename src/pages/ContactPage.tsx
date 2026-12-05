@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import {
@@ -15,7 +15,14 @@ import { PROFILE } from '@/data/profile';
 export function ContactPage() {
   const [copied, setCopied] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | undefined>(undefined);
   const { openCvModal } = useCvModal();
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -44,8 +51,6 @@ export function ContactPage() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.contact.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
     } catch {
       const temp = document.createElement('textarea');
       temp.value = PROFILE.contact.email;
@@ -55,9 +60,10 @@ export function ContactPage() {
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
     }
+    setCopied(true);
+    window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -113,7 +119,7 @@ export function ContactPage() {
             className="flex flex-col justify-between gap-6 border-b px-6 py-9 md:flex-row md:items-center md:px-12 md:py-11"
             style={{ borderColor: 'var(--hairline)' }}
           >
-            <div>
+            <div className="min-w-0">
               <p
                 className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--brass)' }}
@@ -122,7 +128,7 @@ export function ContactPage() {
               </p>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
-                className="font-identity mt-2.5 block text-[clamp(1.02rem,4.1vw,2.45rem)] font-semibold tracking-[-0.02em] whitespace-nowrap transition-opacity hover:opacity-75"
+                className="font-identity mt-2.5 block max-w-full text-[clamp(0.88rem,3.9vw,2.45rem)] font-semibold tracking-[-0.02em] break-all transition-opacity hover:opacity-75 sm:whitespace-nowrap"
                 style={{ color: 'var(--ink-primary)' }}
               >
                 {PROFILE.contact.email}

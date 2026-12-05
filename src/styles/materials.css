@@ -183,12 +183,26 @@
     background-position: right top;
     mix-blend-mode: multiply;
     opacity: 0.34;
+    contain: layout paint;
     transition: opacity var(--theme-duration) var(--theme-ease);
   }
 
   [data-theme='night'] .window-cast-shadow {
     mix-blend-mode: soft-light;
     opacity: 0.14;
+  }
+
+  /* Avoid expensive full-screen blend-mode readback on mobile GPUs while keeping soft ambient shadow */
+  @media (max-width: 1023px) {
+    .window-cast-shadow {
+      mix-blend-mode: normal;
+      opacity: 0.16;
+    }
+
+    [data-theme='night'] .window-cast-shadow {
+      mix-blend-mode: normal;
+      opacity: 0.08;
+    }
   }
 
   /* Subtle Warm Desk-Lamp Light Pool in Night Mode (zero neon) */

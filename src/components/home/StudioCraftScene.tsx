@@ -13,14 +13,21 @@ export function StudioCraftScene() {
   const { openCvModal } = useCvModal();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    if (prefersReducedMotion) return;
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
-      // Return-Indoors Camera Pull-Back: smoothly settles back onto the studio desk from the open sky
-      if (shadowRef.current) {
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        isMobile: '(max-width: 1023px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktop = false, reduceMotion = false } =
+          context.conditions ?? {};
+        if (reduceMotion) return;
+
+        // Return-Indoors Camera Pull-Back: smoothly settles back onto the studio desk from the open sky
+        if (shadowRef.current && isDesktop) {
         gsap.fromTo(
           shadowRef.current,
           { x: -24 },
@@ -95,9 +102,11 @@ export function StudioCraftScene() {
           },
         },
       );
-    }, sectionRef);
+      },
+      sectionRef,
+    );
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -110,7 +119,7 @@ export function StudioCraftScene() {
       <div
         ref={shadowRef}
         aria-hidden="true"
-        className="window-cast-shadow will-change-transform"
+        className="window-cast-shadow lg:will-change-transform"
         style={{ opacity: 0.24 }}
       />
       <div aria-hidden="true" className="night-desk-lamp" />
@@ -221,9 +230,14 @@ export function StudioCraftScene() {
           </div>
         </div>
 
-        {/* Part B: 3 Verified Core Craft Pillars (Zero Fake Percentages) */}
+        {/* Part B: Core Craft Pillars (adapts automatically as new skill groups or specializations are added) */}
         <div
-          className="grid w-full grid-cols-1 divide-y border-b lg:grid-cols-3 lg:divide-x lg:divide-y-0"
+          className={`grid w-full grid-cols-1 divide-y border-b lg:divide-x ${
+            ABOUT_CONTENT.craftGroups.length === 4 ||
+            ABOUT_CONTENT.craftGroups.length === 2
+              ? 'lg:grid-cols-2'
+              : 'lg:grid-cols-3 lg:divide-y-0'
+          }`}
           style={{ borderColor: 'var(--hairline)' }}
         >
           {ABOUT_CONTENT.craftGroups.map((group, idx) => (

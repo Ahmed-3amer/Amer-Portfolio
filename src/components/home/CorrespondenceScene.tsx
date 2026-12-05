@@ -8,8 +8,15 @@ import { PROFILE } from '@/data/profile';
 export function CorrespondenceScene() {
   const [copied, setCopied] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
+  const copyTimerRef = useRef<number | undefined>(undefined);
   const { openCvModal } = useCvModal();
   const { scrollTo } = useSmoothScroll();
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -43,8 +50,6 @@ export function CorrespondenceScene() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.contact.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
     } catch {
       // Clipboard fallback when restricted
       const input = document.createElement('input');
@@ -53,9 +58,10 @@ export function CorrespondenceScene() {
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
     }
+    setCopied(true);
+    window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 2400);
   };
 
   return (
@@ -100,7 +106,7 @@ export function CorrespondenceScene() {
             className="flex flex-wrap items-center justify-between gap-6 border-b px-6 py-8 md:px-10 md:py-10"
             style={{ borderColor: 'var(--hairline)' }}
           >
-            <div>
+            <div className="min-w-0">
               <p
                 className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--ink-muted)' }}
@@ -109,7 +115,7 @@ export function CorrespondenceScene() {
               </p>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
-                className="font-identity mt-1.5 inline-block text-[clamp(1.02rem,4.1vw,2.35rem)] font-semibold tracking-[-0.02em] whitespace-nowrap transition-opacity hover:opacity-75"
+                className="font-identity mt-1.5 inline-block max-w-full text-[clamp(0.88rem,3.9vw,2.35rem)] font-semibold tracking-[-0.02em] break-all transition-opacity hover:opacity-75 sm:whitespace-nowrap"
                 style={{ color: 'var(--ink-primary)' }}
               >
                 {PROFILE.contact.email}
