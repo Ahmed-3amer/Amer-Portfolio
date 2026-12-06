@@ -133,7 +133,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     liveUrl: 'https://makka-lab.vercel.app/',
     screenshotPath: '/images/projects/makkah-lab.webp',
     summary:
-      'An end-to-end Laboratory Information System engineered to streamline clinical workflows, specimen tracking, automated result validation, financial billing, and WhatsApp patient delivery.',
+      'An end-to-end Laboratory Information System engineered to streamline clinical workflows, specimen tracking, automated result validation, financial billing, and automated WhatsApp report delivery.',
     narrativeRole:
       'Built to replace fragmented manual lab procedures with a single auditable clinical interface across four user roles.',
     highlights: [
@@ -172,7 +172,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     role: 'Frontend Developer',
     title: 'Patron Medical Group',
     shortTitle: 'Patron Medical Group',
-    category: 'Enterprise Corporate Platform',
+    category: 'Corporate Platform',
     engagement: 'Client Work',
     shortCaption:
       'Bilingual Arabic/English platform for a medical equipment distributor.',

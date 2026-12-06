@@ -85,7 +85,7 @@ export function ContactPage() {
           className="font-mono-tech text-[11px] font-medium tracking-[0.24em] uppercase"
           style={{ color: 'var(--brass)' }}
         >
-          03 / Direct Correspondence
+          03 / Direct Contact
         </p>
 
         <h1

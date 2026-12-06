@@ -259,10 +259,10 @@ export function HeroDeskScene() {
       if (skyWrapRef.current) {
         tl.fromTo(
           skyWrapRef.current,
-          { yPercent: -4, scale: 1.05 },
+          { yPercent: -3, scale: 1.12 },
           {
-            yPercent: 6,
-            scale: 1.15,
+            yPercent: 4,
+            scale: 1.2,
             duration: 1,
             ease: 'none',
             force3D: true,
@@ -1026,7 +1026,7 @@ export function HeroDeskScene() {
                 <div
                   ref={skyWrapRef}
                   className="absolute inset-0 will-change-transform"
-                  style={{ transform: 'scale(1.06)' }}
+                  style={{ transform: 'scale(1.12)' }}
                 >
                   <div className="sky-plate sky-plate-day" />
                   <div className="sky-plate sky-plate-night" />
@@ -1147,7 +1147,7 @@ export function HeroDeskScene() {
             className="font-mono-tech text-[10px] tracking-[0.2em] uppercase"
             style={{ color: 'var(--ink-primary)', opacity: 0.78 }}
           >
-            01 / Studio Desk — Scroll to assemble &amp; reveal
+            01 / Studio Desk — Scroll to explore
           </span>
 
           <div className="flex items-center gap-5">

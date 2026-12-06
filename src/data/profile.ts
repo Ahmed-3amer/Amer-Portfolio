@@ -31,11 +31,10 @@ export const PROFILE = {
   fullName: 'Ahmed Mohamed Amer',
   role: 'Frontend Developer',
   primaryStack: ['React', 'Next.js', 'TypeScript'] as readonly string[],
-  heroHeadline: 'Interfaces built with structure, clarity, and quiet precision.',
   heroIntro:
-    'I turn ideas and everyday workflows into clear, responsive web experiences that feel natural from the very first click.',
+    'Turning ideas and everyday workflows into clear, responsive web experiences that feel natural from the very first click.',
   teaserNote:
-    'Good frontend work feels natural before you notice the craft behind it. From bilingual enterprise platforms and laboratory workflows to clean architectural portfolios, every interface is shaped around visual hierarchy, responsive structure, and steady performance.',
+    'Every detail on a screen should serve the person using it. I build interfaces around clear hierarchy, thoughtful structure, and steady performance. Complex work should still feel calm, direct, and built to last.',
   contact: {
     email: 'ahmedammer777@gmail.com',
     github: 'https://github.com/Ahmed-3amer',
@@ -52,37 +51,37 @@ export const PROFILE = {
 } as const;
 
 export const ABOUT_CONTENT = {
-  eyebrow: 'Studio Perspective',
-  headline: 'Engineering interfaces that feel grounded in how people actually work.',
+  eyebrow: 'About & Approach',
+  headline: 'Crafting interfaces that make complex work feel simple.',
   perspective: [
-    'My path into frontend development began with a genuine curiosity for how visual layout, typography, and code come together on a screen. Structured courses and intensive scholarships gave me the foundation to step into the field seriously, turning that early interest into disciplined engineering habits through hands-on, collaborative builds.',
-    'Today, my focus is bridging clean visual judgment with dependable frontend architecture. Whether a product serves lab clinicians validating diagnostic ranges, medical equipment buyers switching between Arabic and English, or visitors exploring an architectural studio, the interface should never make people work harder than the task itself.',
-    'Rather than decorating layouts with fleeting visual trends, I prefer grounded typography, modular components, and calm spatial rhythm—so every interaction earns its place and holds up smoothly across desktop and mobile.',
+    'My path into frontend development started with a simple curiosity about how layout, typography, and code come together to shape what people see and interact with. Structured training programs and collaborative team projects turned that early interest into steady engineering habits.',
+    'Over time, my focus has stayed consistent: connecting good visual judgment with dependable code. Whether someone is navigating a detailed workflow or visiting a site for the first time, the interface should feel intuitive and never make them work harder than the task itself.',
+    'I care about clear hierarchy, maintainable structure, and smooth responsiveness across every screen size—building interfaces that stay calm under complexity and remain easy for teams to grow over time.',
   ],
   workingPrinciples: [
     {
       index: '01',
       title: 'Clarity & Visual Hierarchy',
       description:
-        'Information should read effortlessly at a glance. Strong typographic contrast, deliberate pacing, and semantic HTML give complex screens immediate structure.',
+        'Information should scan effortlessly at a glance. Clear typography, balanced spacing, and semantic structure give even dense screens an obvious path forward.',
     },
     {
       index: '02',
       title: 'Component-Driven Architecture',
       description:
-        'Modular UI patterns in React, Next.js, and native Web Components keep large interfaces maintainable, predictable, and consistent as products grow.',
+        'Building interfaces from modular, reusable components keeps codebases predictable, consistent, and straightforward to scale as products evolve.',
     },
     {
       index: '03',
       title: 'Real-World Readiness',
       description:
-        'From bilingual RTL/LTR localization, static generation, and structured SEO to role-based workflows and automated Playwright checks, software is built for real daily use.',
+        'Good frontend work goes beyond looks—accessibility, clean performance, multilingual support, and thorough testing ensure every interface holds up in real daily use.',
     },
     {
       index: '04',
       title: 'Purposeful Motion',
       description:
-        'Motion exists to clarify spatial depth, guide reading focus, and reflect physical continuity—never to distract from the content or slow down the browser.',
+        'Motion should guide attention, clarify transitions, and give natural feedback—never distract from the content or get in the way of speed.',
     },
   ] satisfies WorkingPrinciple[],
   craftGroups: [
@@ -129,5 +128,5 @@ export const ABOUT_CONTENT = {
     },
   ] satisfies CraftGroup[],
   cvBridgeNote:
-    'For formal education, intensive training tracks, languages, and full chronological credentials, open the formatted CV directly below.',
+    'View or download my full CV for education, training programs, languages, and complete project details.',
 } as const;

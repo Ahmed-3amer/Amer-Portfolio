@@ -89,7 +89,7 @@ export function CvModal() {
                 className="font-mono-tech text-[11px] tracking-[0.18em] uppercase"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Curriculum Vitae · Dossier
+                Curriculum Vitae
               </p>
               <h2 className="font-display text-2xl leading-tight md:text-3xl">
                 {PROFILE.fullName}

@@ -355,7 +355,7 @@ export function AboutPage() {
             className="font-mono-tech surface-transition inline-flex items-center gap-2 border-b pb-1 text-xs tracking-[0.18em] uppercase hover:opacity-75"
             style={{ color: 'var(--ink-primary)', borderColor: 'var(--hairline)' }}
           >
-            <span>Direct Correspondence</span>
+            <span>Direct Contact</span>
             <ArrowRight size={14} strokeWidth={1.7} aria-hidden="true" />
           </Link>
         </div>

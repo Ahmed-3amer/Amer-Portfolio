@@ -85,7 +85,7 @@ export function CorrespondenceScene() {
             className="font-mono-tech text-[11px] font-medium tracking-[0.24em] uppercase"
             style={{ color: 'var(--brass)' }}
           >
-            05 / Direct Correspondence
+            05 / Direct Contact
           </p>
           <h2
             className="font-display mt-4 text-[clamp(2.6rem,5.8vw,5.4rem)] leading-[0.98] tracking-[-0.02em]"

@@ -5,9 +5,9 @@ import { ArrowRight } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 
 const EMPHASIZED_WORDS = new Set([
-  'visual',
+  'clear',
   'hierarchy,',
-  'responsive',
+  'thoughtful',
   'structure,',
   'steady',
   'performance.',
@@ -89,7 +89,7 @@ export function OpeningNoteScene() {
               className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
               style={{ color: 'var(--brass)' }}
             >
-              01 / Opening Note
+              02 / Opening Note
             </p>
             <div
               aria-hidden="true"
@@ -153,7 +153,7 @@ export function OpeningNoteScene() {
                 className="border-b pb-1"
                 style={{ borderColor: 'var(--brass)' }}
               >
-                Read Studio Perspective
+                Read My Approach
               </span>
               <ArrowRight
                 size={15}

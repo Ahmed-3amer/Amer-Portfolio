@@ -879,7 +879,7 @@ export function WindowSkyShowcase() {
                 className="font-mono-tech text-[10px] font-medium tracking-[0.26em] uppercase"
                 style={{ color: 'var(--ink-primary)', opacity: 0.85 }}
               >
-                02 / Stepping Outside the Studio
+                03 / Stepping Outside the Studio
               </p>
             </div>
 

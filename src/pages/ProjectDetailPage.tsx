@@ -196,7 +196,7 @@ export function ProjectDetailPage() {
                 borderColor: 'var(--ink-primary)',
               }}
             >
-              <span>Visit Live Deployment</span>
+              <span>Visit Live Site</span>
               <ArrowUpRight
                 size={14}
                 strokeWidth={1.75}
@@ -250,7 +250,7 @@ export function ProjectDetailPage() {
               className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
               style={{ color: 'var(--brass)' }}
             >
-              Specification Ledger
+              Project Details
             </p>
 
             <dl
@@ -332,7 +332,7 @@ export function ProjectDetailPage() {
                 className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--brass)' }}
               >
-                Verified Stack ({String(project.technologies.length).padStart(2, '0')})
+                Tech Stack ({String(project.technologies.length).padStart(2, '0')})
               </p>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -440,7 +440,7 @@ export function ProjectDetailPage() {
                 borderColor: 'var(--ink-primary)',
               }}
             >
-              <span>Open Next Dossier</span>
+              <span>Read Next Case Study</span>
               <ArrowRight size={13} strokeWidth={1.7} aria-hidden="true" />
             </Link>
           </div>

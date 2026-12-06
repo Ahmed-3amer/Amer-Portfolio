@@ -21,10 +21,10 @@ function getRouteLabel(pathname: string): string {
     const project = getProjectBySlug(slug);
     return project
       ? `${project.index} / ${project.shortTitle}`
-      : 'Project Dossier';
+      : 'Case Study';
   }
-  if (pathname === '/about') return '02 / Studio Perspective';
-  if (pathname === '/contact') return '03 / Direct Correspondence';
+  if (pathname === '/about') return '02 / About & Approach';
+  if (pathname === '/contact') return '03 / Direct Contact';
   return PROFILE.name;
 }
 
@@ -36,7 +36,7 @@ function getDocumentTitle(pathname: string): string {
     const project = getProjectBySlug(slug);
     return project
       ? `${project.shortTitle} — ${PROFILE.name}`
-      : `Project Dossier — ${PROFILE.name}`;
+      : `Case Study — ${PROFILE.name}`;
   }
   if (pathname === '/about') return `About — ${PROFILE.name}`;
   if (pathname === '/contact') return `Contact — ${PROFILE.name}`;

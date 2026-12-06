@@ -199,7 +199,7 @@ export function StudioNav() {
               className="font-mono-tech text-[10px] tracking-[0.18em] uppercase"
               style={{ color: 'var(--ink-muted)' }}
             >
-              Direct Correspondence
+              Direct Contact
             </p>
             <a
               href={`mailto:${PROFILE.contact.email}`}

@@ -155,7 +155,7 @@ export function StudioCraftScene() {
             borderColor: 'var(--brass)',
           }}
         >
-          <span>Full Studio Perspective</span>
+          <span>About &amp; Approach</span>
           <ArrowRight
             size={14}
             strokeWidth={1.7}
@@ -196,9 +196,8 @@ export function StudioCraftScene() {
               className="mt-4 text-sm leading-relaxed md:text-base"
               style={{ color: 'var(--ink-secondary)' }}
             >
-              Every engineering decision is shaped by clarity, long-term
-              maintainability, and how real people actually move through an
-              interface.
+              Every decision balances clarity, long-term maintainability, and
+              how smoothly people move through an interface.
             </p>
           </div>
 
