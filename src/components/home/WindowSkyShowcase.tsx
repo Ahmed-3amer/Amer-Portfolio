@@ -122,6 +122,9 @@ export function WindowSkyShowcase() {
 
   // Unified responsive GSAP ScrollTrigger: Window Push-Through -> Open Sky Convex 3D Semicircle -> Return to Studio
   useEffect(() => {
+    const scopeEl = triggerRef.current;
+    if (!scopeEl) return;
+
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -350,7 +353,7 @@ export function WindowSkyShowcase() {
           scrollTriggerRef.current = null;
         };
       },
-      triggerRef,
+      scopeEl,
     );
 
     return () => {
@@ -871,7 +874,7 @@ export function WindowSkyShowcase() {
             ref={indoorTextRef}
             className="absolute inset-x-0 inset-y-0 flex flex-col justify-between px-6 py-8 md:px-14 md:py-9"
           >
-            <div className="pt-16 text-center md:pt-6">
+            <div className="pt-[108px] text-center md:pt-6">
               <p
                 className="font-mono-tech text-[10px] font-medium tracking-[0.26em] uppercase"
                 style={{ color: 'var(--ink-primary)', opacity: 0.85 }}

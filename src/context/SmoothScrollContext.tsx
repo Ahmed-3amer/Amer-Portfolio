@@ -97,13 +97,17 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const startScroll = useCallback(() => {
+    lenisRef.current?.resize();
     lenisRef.current?.start();
   }, []);
 
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, immediate = false) => {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, { immediate });
+        lenisRef.current.scrollTo(target, { immediate, force: immediate });
+        if (immediate) {
+          lenisRef.current.resize();
+        }
         return;
       }
       if (typeof target === 'number') {

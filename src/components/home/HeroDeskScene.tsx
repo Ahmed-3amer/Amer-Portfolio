@@ -49,6 +49,9 @@ export function HeroDeskScene() {
   const { scrollTo } = useSmoothScroll();
 
   useLayoutEffect(() => {
+    const scopeEl = sectionRef.current;
+    if (!scopeEl) return;
+
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -623,7 +626,7 @@ export function HeroDeskScene() {
         );
       }
       },
-      sectionRef,
+      scopeEl,
     );
 
     return () => {

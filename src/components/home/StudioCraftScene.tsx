@@ -13,6 +13,9 @@ export function StudioCraftScene() {
   const { openCvModal } = useCvModal();
 
   useEffect(() => {
+    const scopeEl = sectionRef.current;
+    if (!scopeEl) return;
+
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -103,7 +106,7 @@ export function StudioCraftScene() {
         },
       );
       },
-      sectionRef,
+      scopeEl,
     );
 
     return () => mm.revert();

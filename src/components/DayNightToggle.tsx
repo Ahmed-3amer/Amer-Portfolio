@@ -146,7 +146,14 @@ export function DayNightToggle() {
         </svg>
       </div>
 
-      <span className="font-mono-tech text-[10px] tracking-[0.22em] uppercase">
+      <span
+        className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
+        style={{
+          textShadow: isDay
+            ? '0 1px 6px rgba(255, 255, 255, 0.45)'
+            : '0 1px 8px rgba(0, 0, 0, 0.65)',
+        }}
+      >
         <span
           className="surface-transition"
           style={{
