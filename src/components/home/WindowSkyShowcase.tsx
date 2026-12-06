@@ -458,7 +458,7 @@ export function WindowSkyShowcase() {
             {activeOrigins.map((entry) => (
               <span
                 key={entry.meta.id}
-                className="font-mono-tech inline-flex items-center gap-2 text-[10px] tracking-[0.18em] uppercase"
+                className="font-mono-tech inline-flex items-center text-[10px] tracking-[0.18em] uppercase"
                 style={{
                   color:
                     entry.meta.indicator === 'solid'
@@ -466,15 +466,6 @@ export function WindowSkyShowcase() {
                       : 'var(--ink-secondary)',
                 }}
               >
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 rounded-full"
-                  style={
-                    entry.meta.indicator === 'solid'
-                      ? { backgroundColor: 'var(--brass)' }
-                      : { border: '1.5px solid var(--ink-secondary)' }
-                  }
-                />
                 <span>
                   {entry.formattedCount} {entry.meta.pluralLabel}
                 </span>
