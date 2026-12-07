@@ -167,7 +167,7 @@ export function OpeningNoteScene() {
               className="font-mono-tech text-[10px] tracking-[0.2em] uppercase"
               style={{ color: 'var(--ink-muted)' }}
             >
-              Calm Craft · Dependable Engineering
+              Calm Craft · Dependable Development
             </span>
           </div>
         </div>

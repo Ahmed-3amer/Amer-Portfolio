@@ -57,7 +57,7 @@ export const PROJECT_ORIGIN_META: Record<ProjectOrigin, ProjectOriginMeta> = {
     pluralLabel: 'Practice Builds',
     filterLabel: 'Practice Builds',
     description:
-      'Collaborative and self-directed engineering builds developed during structured training.',
+      'Collaborative and self-directed projects built during structured training.',
     indicator: 'ring',
   },
   product: {
@@ -103,7 +103,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     summary:
       'A responsive corporate website for an architectural and engineering office featuring a project showcase slider, smooth on-scroll transitions, and direct EmailJS inquiry handling.',
     narrativeRole:
-      'Structured to showcase engineering capabilities and built projects in a calm, accessible layout.',
+      'Presenting architectural and engineering work cleanly across desktop and mobile.',
     highlights: [
       'Responsive multi-section corporate layout adapted across mobile, tablet, and desktop.',
       'Interactive project carousel paired with restrained scroll-triggered reveals.',
@@ -129,11 +129,11 @@ const RAW_PROJECTS: ProjectInput[] = [
     category: 'Clinical Healthcare System',
     engagement: 'Client Work',
     shortCaption:
-      'Clinical lab platform for workflows, validation, and reports.',
+      'Clinical lab system for intake, validation, billing, and PDF reports.',
     liveUrl: 'https://makka-lab.vercel.app/',
     screenshotPath: '/images/projects/makkah-lab.webp',
     summary:
-      'An end-to-end Laboratory Information System engineered to streamline clinical workflows, specimen tracking, automated result validation, financial billing, and automated WhatsApp report delivery.',
+      'An end-to-end Laboratory Information System built to streamline clinical workflows, specimen tracking, result validation, billing, and automated WhatsApp report delivery.',
     narrativeRole:
       'Built to replace fragmented manual lab procedures with a single auditable clinical interface across four user roles.',
     highlights: [
@@ -179,7 +179,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     liveUrl: 'https://patronmg.com/',
     screenshotPath: '/images/projects/patron-medical-group.webp',
     summary:
-      'A bilingual (Arabic/English) corporate platform for a medical technology and equipment distributor, built with Next.js App Router and Static Site Generation for near-instant load times.',
+      'A bilingual (Arabic/English) corporate platform for a medical technology and equipment distributor, built with Next.js App Router and Static Site Generation for fast static load times.',
     narrativeRole:
       'Designed to present medical catalogs and regional presence clearly across both RTL Arabic and LTR English layouts.',
     highlights: [
@@ -239,7 +239,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     summary:
       'A multi-role e-commerce web application supporting customer and admin workflows, persistent client-side cart management, role dashboards, and Chart.js sales analytics.',
     narrativeRole:
-      'Engineered in pure JavaScript and reusable Web Components to handle state, dashboards, and analytics without framework overhead.',
+      'Built in pure JavaScript and reusable Web Components to handle state, dashboards, and analytics without framework overhead.',
     highlights: [
       'Distinct customer shopping flows and admin management dashboards within one cohesive application.',
       'Reusable custom Web Components for modular storefront and dashboard UI blocks.',
@@ -264,16 +264,16 @@ const RAW_PROJECTS: ProjectInput[] = [
     role: 'Frontend Developer',
     title: 'Weather App',
     shortTitle: 'Weather App',
-    category: 'Atmospheric Forecast Interface',
+    category: 'Weather Forecast Web App',
     engagement: 'Practice Build',
     shortCaption:
-      'Real-time location weather forecast interface with live API.',
+      'Location-based weather forecast app powered by a live API.',
     liveUrl: 'https://ahmed-3amer.github.io/weather-app/',
     screenshotPath: '/images/projects/weather-app.webp',
     summary:
-      'A real-time weather forecast interface driven by location search, presenting atmospheric data through a custom visual layout.',
+      'A real-time weather forecast web app driven by location search, displaying live forecasts through a custom responsive interface.',
     narrativeRole:
-      'Focuses on live atmospheric forecast data and fast location-driven lookups in a clean responsive layout.',
+      'Fast location search and multi-day weather forecasts in a clean, readable layout.',
     highlights: [
       'Instant location-based search fetching real-time multi-day weather forecasts.',
       'Custom visual forecast layout designed for quick readability across screen sizes.',

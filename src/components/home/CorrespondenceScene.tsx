@@ -91,8 +91,8 @@ export function CorrespondenceScene() {
             className="font-display mt-4 text-[clamp(2.6rem,5.8vw,5.4rem)] leading-[0.98] tracking-[-0.02em]"
             style={{ color: 'var(--ink-primary)' }}
           >
-            Have a project or role in mind?{' '}
-            <em className="italic">Let’s start a clear conversation.</em>
+            Have a role or project in mind?{' '}
+            <em className="italic">Let’s talk.</em>
           </h2>
         </div>
 
@@ -111,7 +111,7 @@ export function CorrespondenceScene() {
                 className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                Primary Inbox
+                Direct Email
               </p>
               <a
                 href={`mailto:${PROFILE.contact.email}`}

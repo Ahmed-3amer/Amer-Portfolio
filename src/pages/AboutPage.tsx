@@ -120,7 +120,7 @@ export function AboutPage() {
               <ul className="space-y-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 <li>Genuine focus on visual clarity, layout &amp; code</li>
                 <li>Structured courses &amp; intensive scholarships</li>
-                <li>Real-world collaborative &amp; client engineering</li>
+                <li>Real-world collaborative &amp; client development</li>
               </ul>
             </div>
           </aside>

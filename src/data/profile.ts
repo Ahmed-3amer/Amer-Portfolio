@@ -52,9 +52,9 @@ export const PROFILE = {
 
 export const ABOUT_CONTENT = {
   eyebrow: 'About & Approach',
-  headline: 'Crafting interfaces that make complex work feel simple.',
+  headline: 'Building interfaces that make complex work feel simple.',
   perspective: [
-    'My path into frontend development started with a simple curiosity about how layout, typography, and code come together to shape what people see and interact with. Structured training programs and collaborative team projects turned that early interest into steady engineering habits.',
+    'My path into frontend development started with a simple curiosity about how layout, typography, and code come together to shape what people see and interact with. Structured training programs and collaborative team projects turned that early interest into steady development habits.',
     'Over time, my focus has stayed consistent: connecting good visual judgment with dependable code. Whether someone is navigating a detailed workflow or visiting a site for the first time, the interface should feel intuitive and never make them work harder than the task itself.',
     'I care about clear hierarchy, maintainable structure, and smooth responsiveness across every screen size—building interfaces that stay calm under complexity and remain easy for teams to grow over time.',
   ],

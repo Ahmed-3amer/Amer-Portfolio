@@ -236,7 +236,7 @@ export function ProjectDetailPage() {
 
       {/* Full-Bleed Archival Paper Engineering Specification & Highlights Sheet */}
       <section
-        aria-label="Engineering specification and highlights"
+        aria-label="Project details and highlights"
         className="archival-paper paper-elevation relative z-10 w-full border-y"
         style={{ borderColor: 'var(--hairline)' }}
       >
@@ -372,7 +372,7 @@ export function ProjectDetailPage() {
                 className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--brass)' }}
               >
-                02 / Key Engineering Highlights
+                02 / Key Highlights
               </p>
               <ol
                 className="mt-5 divide-y border-y"

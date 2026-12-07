@@ -102,7 +102,7 @@ export function WorkPage() {
           >
             {activeOriginMeta
               ? activeOriginMeta.description
-              : 'Production client platforms, architectural websites, and structured engineering practice builds—indexed with live links and full case studies.'}
+              : 'Selected client work and practice builds—each presented with its context, tech stack, and live experience.'}
           </p>
         </div>
 

@@ -93,9 +93,9 @@ export function ContactPage() {
           className="font-display mt-4 max-w-4xl text-[clamp(2.8rem,6.4vw,5.8rem)] leading-[0.96] tracking-[-0.02em]"
           style={{ color: 'var(--ink-primary)' }}
         >
-          Direct lines, no clutter.
+          Open to frontend roles and selected projects.
           <br />
-          <em className="italic">Let’s start a clear conversation.</em>
+          <em className="italic">Reach out directly.</em>
         </h1>
 
         <p
@@ -103,8 +103,8 @@ export function ContactPage() {
           className="mt-5 max-w-xl text-base leading-relaxed md:text-lg"
           style={{ color: 'var(--ink-secondary)' }}
         >
-          Available for frontend engineering roles, product collaborations, and
-          selected client builds. Reach out directly by email or through GitHub
+          Available for frontend developer roles, product collaborations, and
+          selected client work. Reach out directly by email or through GitHub
           and LinkedIn below.
         </p>
 
@@ -124,7 +124,7 @@ export function ContactPage() {
                 className="font-mono-tech text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--brass)' }}
               >
-                Primary Inbox
+                Direct Email
               </p>
               <a
                 href={`mailto:${PROFILE.contact.email}`}
