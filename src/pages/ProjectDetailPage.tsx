@@ -20,7 +20,8 @@ export function ProjectDetailPage() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    if (prefersReducedMotion || !pageRef.current) return;
+    const scopeEl = pageRef.current;
+    if (prefersReducedMotion || !scopeEl) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -81,7 +82,7 @@ export function ProjectDetailPage() {
       }
 
       // Calm entrance for Next Case Study continuation band
-      const nextBand = pageRef.current?.querySelector('[data-next-dossier]');
+      const nextBand = scopeEl.querySelector('[data-next-dossier]');
       if (nextBand) {
         gsap.fromTo(
           nextBand,
@@ -100,7 +101,7 @@ export function ProjectDetailPage() {
           },
         );
       }
-    }, pageRef);
+    }, scopeEl);
 
     return () => ctx.revert();
   }, [project]);

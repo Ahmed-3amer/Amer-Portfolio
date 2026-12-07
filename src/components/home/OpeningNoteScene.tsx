@@ -23,11 +23,12 @@ export function OpeningNoteScene() {
       '(prefers-reduced-motion: reduce)',
     ).matches;
 
-    if (prefersReducedMotion) return;
+    const scopeEl = sectionRef.current;
+    if (prefersReducedMotion || !scopeEl) return;
 
     const ctx = gsap.context(() => {
       const wordNodes = gsap.utils.toArray<HTMLElement>('[data-lit-word]');
-      if (wordNodes.length > 0 && sectionRef.current) {
+      if (wordNodes.length > 0) {
         gsap.fromTo(
           wordNodes,
           { opacity: 0.2 },
@@ -36,7 +37,7 @@ export function OpeningNoteScene() {
             stagger: 0.045,
             ease: 'none',
             scrollTrigger: {
-              trigger: sectionRef.current,
+              trigger: scopeEl,
               start: 'top 76%',
               end: 'bottom 52%',
               scrub: 0.6,
@@ -56,13 +57,13 @@ export function OpeningNoteScene() {
           stagger: 0.08,
           ease: 'power2.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: scopeEl,
             start: 'top 80%',
             once: true,
           },
         },
       );
-    }, sectionRef);
+    }, scopeEl);
 
     return () => ctx.revert();
   }, []);

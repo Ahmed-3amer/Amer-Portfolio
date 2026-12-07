@@ -26,11 +26,13 @@ export function StudioNav() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock background touch scroll & handle Escape key while mobile menu is open
+  // Lock root + body scroll (blocks keyboard PageDown & touch scrolling behind drawer) and handle Escape
   useEffect(() => {
     if (!mobileOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -44,7 +46,8 @@ export function StudioNav() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       if (!document.querySelector('[aria-modal="true"]')) {
-        document.body.style.overflow = previousOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
       }
     };
   }, [mobileOpen, startScroll]);
@@ -146,7 +149,7 @@ export function StudioNav() {
 
       {mobileOpen && (
         <div
-          className="archival-paper fixed inset-0 z-30 flex flex-col justify-between px-6 pt-32 pb-10 md:hidden"
+          className="archival-paper fixed inset-0 z-30 flex flex-col justify-between overscroll-contain px-6 pt-32 pb-10 md:hidden"
           style={{ color: 'var(--ink-primary)' }}
         >
           <div className="flex flex-col">

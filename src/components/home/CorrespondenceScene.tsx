@@ -22,7 +22,8 @@ export function CorrespondenceScene() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    if (prefersReducedMotion || !footerRef.current) return;
+    const scopeEl = footerRef.current;
+    if (prefersReducedMotion || !scopeEl) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -36,13 +37,13 @@ export function CorrespondenceScene() {
           ease: 'power3.out',
           force3D: true,
           scrollTrigger: {
-            trigger: footerRef.current,
+            trigger: scopeEl,
             start: 'top 82%',
             once: true,
           },
         },
       );
-    }, footerRef);
+    }, scopeEl);
 
     return () => ctx.revert();
   }, []);

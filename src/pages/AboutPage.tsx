@@ -14,7 +14,8 @@ export function AboutPage() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    if (prefersReducedMotion || !pageRef.current) return;
+    const scopeEl = pageRef.current;
+    if (prefersReducedMotion || !scopeEl) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -29,7 +30,7 @@ export function AboutPage() {
           force3D: true,
         },
       );
-    }, pageRef);
+    }, scopeEl);
 
     return () => ctx.revert();
   }, []);

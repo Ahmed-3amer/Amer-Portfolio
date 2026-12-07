@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, Download, FileText, X } from 'lucide-react';
 import { useCvModal } from '@/context/CvModalContext';
@@ -6,13 +6,28 @@ import { PROFILE } from '@/data/profile';
 
 export function CvModal() {
   const { isOpen, closeCvModal } = useCvModal();
+  const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 640px)').matches
+      : true,
+  );
   const scrimRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const handleChange = () => setIsDesktopViewport(mq.matches);
+    handleChange();
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -48,7 +63,8 @@ export function CvModal() {
     return () => {
       ctx.revert();
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [isOpen, closeCvModal]);
 
@@ -141,23 +157,26 @@ export function CvModal() {
           </div>
         </header>
 
-        {/* Desktop: Full embedded PDF viewer */}
-        <div
-          className="relative hidden flex-1 overflow-hidden sm:block"
-          style={{ backgroundColor: 'var(--paper-secondary)' }}
-        >
-          <iframe
-            src={`${PROFILE.cv.pdfUrl}#view=FitH&toolbar=0&navpanes=0`}
-            title={`${PROFILE.fullName} Curriculum Vitae Preview`}
-            className="h-full w-full border-0"
-          />
-        </div>
+        {/* Desktop: Full embedded PDF viewer (mounted only on >=640px to avoid wasted mobile PDF fetch) */}
+        {isDesktopViewport && (
+          <div
+            className="relative flex-1 overflow-hidden"
+            style={{ backgroundColor: 'var(--paper-secondary)' }}
+          >
+            <iframe
+              src={`${PROFILE.cv.pdfUrl}#view=FitH&toolbar=0&navpanes=0`}
+              title={`${PROFILE.fullName} Curriculum Vitae Preview`}
+              className="h-full w-full border-0"
+            />
+          </div>
+        )}
 
         {/* Mobile: Native PDF open & direct downloads (avoids broken mobile iframe PDF scrolling) */}
-        <div
-          className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center sm:hidden"
-          style={{ backgroundColor: 'var(--paper-secondary)' }}
-        >
+        {!isDesktopViewport && (
+          <div
+            className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center"
+            style={{ backgroundColor: 'var(--paper-secondary)' }}
+          >
           <div
             className="archival-paper paper-elevation w-full max-w-sm border p-7"
             style={{ borderColor: 'var(--hairline)' }}
@@ -233,6 +252,7 @@ export function CvModal() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );
