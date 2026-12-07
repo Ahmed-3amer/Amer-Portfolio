@@ -179,7 +179,7 @@ const RAW_PROJECTS: ProjectInput[] = [
     liveUrl: 'https://patronmg.com/',
     screenshotPath: '/images/projects/patron-medical-group.webp',
     summary:
-      'A bilingual (Arabic/English) corporate platform for a medical technology and equipment distributor, built with Next.js App Router and Static Site Generation for fast static load times.',
+      'A bilingual (Arabic/English) corporate platform for a medical technology and equipment distributor, built with Next.js App Router and Static Site Generation for fast load times.',
     narrativeRole:
       'Designed to present medical catalogs and regional presence clearly across both RTL Arabic and LTR English layouts.',
     highlights: [

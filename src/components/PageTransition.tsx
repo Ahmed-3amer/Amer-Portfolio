@@ -289,7 +289,7 @@ export function PageTransition({ children }: PageTransitionProps) {
             className="font-mono-tech text-[11px] tracking-[0.26em] uppercase"
             style={{ color: 'var(--brass)' }}
           >
-            Opening Folio
+            Opening
           </p>
           <p
             className="font-display mt-3 text-[clamp(2.2rem,5vw,4.4rem)] italic"
