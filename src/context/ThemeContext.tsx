@@ -20,6 +20,35 @@ interface ThemeContextValue {
 
 const STORAGE_KEY = 'amer-theme';
 
+const THEME_TEXTURES = [
+  '/textures/wood-oak-day.webp',
+  '/textures/wood-walnut-night.webp',
+  '/textures/paper-cotton-day.webp',
+  '/textures/paper-parchment-night.webp',
+  '/textures/sky-day-clouds.webp',
+  '/textures/sky-night-clouds.webp',
+] as const;
+
+let texturesPreloaded = false;
+
+/**
+ * Fetches and decodes opposite-theme textures offscreen once the page is idle,
+ * preventing mobile cold-decode flicker/glitches on the very first Day/Night tap.
+ */
+function preloadThemeTextures(): void {
+  if (texturesPreloaded || typeof window === 'undefined') return;
+  texturesPreloaded = true;
+
+  THEME_TEXTURES.forEach((src) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => undefined);
+    }
+  });
+}
+
 function detectLocalTimeTheme(): LightingTheme {
   const hour = new Date().getHours();
   return hour >= 6 && hour < 18 ? 'day' : 'night';
@@ -52,6 +81,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // Silently preload & GPU-decode opposite-theme textures after initial paint
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => preloadThemeTextures(), {
+        timeout: 1200,
+      });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(preloadThemeTextures, 450);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (isManualOverride) return;

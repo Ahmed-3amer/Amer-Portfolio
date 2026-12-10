@@ -56,6 +56,8 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: opacity var(--theme-duration) var(--theme-ease);
   }
 
@@ -117,6 +119,8 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: opacity var(--theme-duration) var(--theme-ease);
   }
 
@@ -143,13 +147,15 @@
     z-index: 1;
   }
 
-  /* Still Photographic Sky Layers (zero idle drift) */
+  /* Still Photographic Sky Layers (zero idle drift, GPU-promoted for flicker-free Day/Night crossfade) */
   .sky-plate {
     position: absolute;
     inset: 0;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: opacity var(--theme-duration) var(--theme-ease);
     pointer-events: none;
   }
@@ -239,6 +245,8 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: opacity var(--theme-duration) var(--theme-ease);
   }
 
@@ -267,9 +275,11 @@
     opacity: 0;
   }
 
-  /* Photorealistic Studio Furniture — GPU-fast color matrix only (zero expensive real-time drop-shadow blur) */
+  /* Photorealistic Studio Furniture — GPU-promoted color matrix (zero first-toggle layer flash) */
   .studio-furniture {
     filter: brightness(0.98) contrast(1.02);
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: filter var(--theme-duration) var(--theme-ease);
   }
 
@@ -279,6 +289,8 @@
 
   .studio-tool {
     filter: brightness(0.99) contrast(1.02);
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     transition: filter var(--theme-duration) var(--theme-ease);
   }
 
@@ -306,7 +318,7 @@
     );
   }
 
-  /* Dynamic Night Lamp Light Cone — pure alpha radial gradient (zero mix-blend-mode full-screen pass) */
+  /* Dynamic Night Lamp Light Cone — pure alpha radial gradient (zero display:none layout thrash on toggle) */
   .lamp-beam-night {
     pointer-events: none;
     background: radial-gradient(
@@ -320,10 +332,11 @@
   }
 
   [data-theme='day'] .lamp-beam-night {
-    display: none;
+    visibility: hidden;
+    opacity: 0 !important;
   }
 
-  /* Soft Warm-Neutral Screen Luminance pooling onto the desk mat in Night Mode (pure alpha, zero blend stall) */
+  /* Soft Warm-Neutral Screen Luminance pooling onto the desk mat in Night Mode (zero display:none thrash) */
   .laptop-screen-glow-night {
     background: radial-gradient(
       ellipse 56% 52% at 50% 18%,
@@ -335,7 +348,8 @@
   }
 
   [data-theme='day'] .laptop-screen-glow-night {
-    display: none;
+    visibility: hidden;
+    opacity: 0 !important;
   }
 
   .hero-perspective {

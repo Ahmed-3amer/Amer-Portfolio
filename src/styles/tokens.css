@@ -65,6 +65,7 @@
   --sky-card-shadow: rgba(26, 36, 48, 0.22);
   --sky-card-active-shadow: rgba(20, 30, 42, 0.34);
   --sky-aerial-veil: rgba(226, 234, 240, 0.72);
+  --window-eyebrow: rgba(26, 24, 22, 0.85);
 }
 
 [data-theme='night'] {
@@ -128,4 +129,5 @@
   --sky-card-shadow: rgba(0, 0, 0, 0.48);
   --sky-card-active-shadow: rgba(0, 0, 0, 0.7);
   --sky-aerial-veil: rgba(18, 24, 36, 0.76);
+  --window-eyebrow: var(--brass);
 }

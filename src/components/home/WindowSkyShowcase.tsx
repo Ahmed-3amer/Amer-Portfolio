@@ -860,12 +860,12 @@ export function WindowSkyShowcase() {
             />
           </div>
 
-          {/* Indoor Editorial Captions resting quietly above and beneath the window */}
+          {/* Indoor Editorial Captions: Desktop splits eyebrow above & quote below; Mobile groups both cleanly in the open timber wall beneath the windowsill */}
           <div
             ref={indoorTextRef}
-            className="absolute inset-x-0 inset-y-0 flex flex-col justify-between px-6 py-8 md:px-14 md:py-9"
+            className="absolute inset-x-0 inset-y-0 flex flex-col justify-end px-6 py-7 md:justify-between md:px-14 md:py-9"
           >
-            <div className="pt-[108px] text-center md:pt-6">
+            <div className="hidden pt-6 text-center md:block">
               <p
                 className="font-mono-tech text-[10px] font-medium tracking-[0.26em] uppercase"
                 style={{ color: 'var(--ink-primary)', opacity: 0.85 }}
@@ -874,9 +874,15 @@ export function WindowSkyShowcase() {
               </p>
             </div>
 
-            <div className="pb-4 text-center md:pb-6">
+            <div className="flex flex-col items-center pb-2 text-center md:pb-6">
               <p
-                className="font-display text-2xl italic md:text-3xl"
+                className="font-mono-tech surface-transition mb-2 block text-[10px] font-medium tracking-[0.24em] uppercase md:hidden"
+                style={{ color: 'var(--window-eyebrow)' }}
+              >
+                03 / Stepping Outside the Studio
+              </p>
+              <p
+                className="font-display max-w-sm text-[1.45rem] leading-snug italic sm:max-w-none sm:text-2xl md:text-3xl"
                 style={{ color: 'var(--ink-primary)' }}
               >
                 Beyond the desk—selected interfaces built for real work.
