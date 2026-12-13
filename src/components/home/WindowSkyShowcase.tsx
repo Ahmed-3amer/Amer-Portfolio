@@ -428,7 +428,7 @@ export function WindowSkyShowcase() {
         {/* Layer 2A: Quiet Top Sky Header — independently pinned at top */}
         <div
           ref={skyHeaderRef}
-          className="absolute inset-x-0 top-0 z-20 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-[106px] pr-6 will-change-transform md:px-14 md:pt-[86px] md:pr-36"
+          className="absolute inset-x-0 top-0 z-20 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pt-[106px] pr-6 will-change-transform md:px-14 md:pt-[86px] md:pr-44 lg:pr-48"
         >
           <div className="flex items-center gap-3">
             <span
