@@ -58,27 +58,10 @@ export function HeroDeskScene() {
       {
         isDesktop: '(min-width: 1024px)',
         isMobile: '(max-width: 1023px)',
-        reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
         if (!sectionRef.current) return;
-        const { isMobile = false, reduceMotion = false } =
-          context.conditions ?? {};
-
-        if (reduceMotion) {
-          if (introCueRef.current) introCueRef.current.style.opacity = '0';
-          if (deskStackRef.current) deskStackRef.current.style.opacity = '0';
-          if (lampBeamRef.current) lampBeamRef.current.style.opacity = '1';
-          if (deskShadowRef.current) deskShadowRef.current.style.opacity = '1';
-          const screen = liveScreenRef.current;
-          if (screen) {
-            if (screen.statusBuilding)
-              screen.statusBuilding.style.opacity = '0';
-            if (screen.statusReady) screen.statusReady.style.opacity = '1';
-            if (screen.nightGlow) screen.nightGlow.style.opacity = '1';
-          }
-          return;
-        }
+        const { isMobile = false } = context.conditions ?? {};
 
       // Crisp 1.15s Opening Choreography at scrollY = 0 (runs cleanly after zero-FOUC first paint)
       const introTl = gsap.timeline({

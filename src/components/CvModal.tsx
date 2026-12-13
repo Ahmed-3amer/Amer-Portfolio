@@ -38,12 +38,7 @@ export function CvModal() {
 
     window.addEventListener('keydown', handleKeyDown);
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
     const ctx = gsap.context(() => {
-      if (prefersReducedMotion) return;
       if (scrimRef.current) {
         gsap.fromTo(
           scrimRef.current,

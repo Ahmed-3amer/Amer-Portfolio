@@ -110,11 +110,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
     const currentTransitionId = ++transitionIdRef.current;
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (prefersReducedMotion || !sheetRef.current) {
+    if (!sheetRef.current) {
       preloadRouteChunk(location.pathname)
         .catch(() => undefined)
         .finally(() => {

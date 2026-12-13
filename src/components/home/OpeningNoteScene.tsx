@@ -19,12 +19,8 @@ export function OpeningNoteScene() {
   const words = useMemo(() => PROFILE.teaserNote.split(' '), []);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
     const scopeEl = sectionRef.current;
-    if (prefersReducedMotion || !scopeEl) return;
+    if (!scopeEl) return;
 
     const ctx = gsap.context(() => {
       const wordNodes = gsap.utils.toArray<HTMLElement>('[data-lit-word]');

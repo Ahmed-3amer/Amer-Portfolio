@@ -22,12 +22,9 @@ export function StudioCraftScene() {
       {
         isDesktop: '(min-width: 1024px)',
         isMobile: '(max-width: 1023px)',
-        reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
-        const { isDesktop = false, reduceMotion = false } =
-          context.conditions ?? {};
-        if (reduceMotion) return;
+        const { isDesktop = false } = context.conditions ?? {};
 
         // Return-Indoors Camera Pull-Back: smoothly settles back onto the studio desk from the open sky
         if (shadowRef.current && isDesktop) {

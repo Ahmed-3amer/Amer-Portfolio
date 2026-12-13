@@ -70,11 +70,11 @@ export function StudioNav() {
     <>
       <nav
         aria-label="Primary studio navigation"
-        className="fixed top-5 left-5 z-40 flex flex-col items-start gap-3 md:top-7 md:left-10 md:flex-row md:items-center md:gap-7"
+        className="fixed top-5 left-5 z-40 flex flex-col items-start gap-3 md:top-7 md:left-7 md:flex-row md:items-center md:gap-4 lg:left-10 lg:gap-7"
       >
         <Link
           to="/"
-          className="font-mono-tech surface-transition group inline-flex items-baseline gap-2 text-[17px] font-medium tracking-[0.16em] uppercase hover:opacity-80 md:gap-2.5 md:text-[23px] md:tracking-[0.17em]"
+          className="font-mono-tech surface-transition group inline-flex items-baseline gap-2 text-[17px] font-medium tracking-[0.16em] uppercase hover:opacity-80 md:gap-2 md:text-[18px] md:tracking-[0.16em] lg:gap-2.5 lg:text-[23px] lg:tracking-[0.17em]"
           style={{ color: 'var(--ink-primary)' }}
         >
           <span>Ahmed</span>
@@ -87,7 +87,7 @@ export function StudioNav() {
           style={{ backgroundColor: 'var(--hairline)' }}
         />
 
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-4 md:flex lg:gap-6">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}

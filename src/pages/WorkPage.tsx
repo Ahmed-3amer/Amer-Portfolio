@@ -46,11 +46,8 @@ export function WorkPage() {
   );
 
   useLayoutEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
     const scopeEl = listRef.current;
-    if (prefersReducedMotion || !scopeEl) return;
+    if (!scopeEl) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(

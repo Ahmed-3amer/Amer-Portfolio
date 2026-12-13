@@ -26,7 +26,6 @@ export function WindowSkyShowcase() {
   const { scrollTo } = useSmoothScroll();
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const [metrics, setMetrics] = useState<ArcLayoutMetrics>(() =>
     getArcLayoutMetrics(
       typeof window !== 'undefined' ? window.innerWidth : 1440,
@@ -131,35 +130,11 @@ export function WindowSkyShowcase() {
       {
         isDesktop: '(min-width: 768px)',
         isMobile: '(max-width: 767px)',
-        reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
         if (!triggerRef.current) return;
 
-        const { isMobile = false, reduceMotion = false } =
-          context.conditions ?? {};
-        setReducedMotion(reduceMotion);
-
-        if (reduceMotion) {
-          if (wallAssemblyRef.current) {
-            wallAssemblyRef.current.style.opacity = '0';
-            wallAssemblyRef.current.style.visibility = 'hidden';
-          }
-          if (skyHeaderRef.current) {
-            skyHeaderRef.current.style.opacity = '1';
-            skyHeaderRef.current.style.visibility = 'visible';
-          }
-          if (arcStageRef.current) {
-            arcStageRef.current.style.opacity = '1';
-            arcStageRef.current.style.visibility = 'visible';
-          }
-          if (skyCaptionRef.current) {
-            skyCaptionRef.current.style.opacity = '1';
-            skyCaptionRef.current.style.visibility = 'visible';
-          }
-          applyArcPoses(activeFloatRef.current, metricsRef.current);
-          return;
-        }
+        const { isMobile = false } = context.conditions ?? {};
 
         // Dynamically scaled scroll pacing based on project count
         const windowPhaseVh = isMobile ? 88 : 118;
@@ -367,7 +342,7 @@ export function WindowSkyShowcase() {
     (targetIndex: number) => {
       const clamped = Math.min(projectCount - 1, Math.max(0, targetIndex));
 
-      if (reducedMotion || !scrollTriggerRef.current) {
+      if (!scrollTriggerRef.current) {
         applyArcPoses(clamped, metricsRef.current);
         return;
       }
@@ -380,7 +355,7 @@ export function WindowSkyShowcase() {
 
       scrollTo(targetScrollY);
     },
-    [applyArcPoses, maxStep, projectCount, reducedMotion, scrollTo],
+    [applyArcPoses, maxStep, projectCount, scrollTo],
   );
 
   const handleCardClick = useCallback(
