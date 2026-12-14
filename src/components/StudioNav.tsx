@@ -15,50 +15,37 @@ export function StudioNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const { openCvModal } = useCvModal();
-  const { stopScroll, startScroll } = useSmoothScroll();
+  const { lockScroll, unlockScroll } = useSmoothScroll();
 
   const closeMobileMenu = () => {
     setMobileOpen(false);
-    startScroll();
   };
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock root + body scroll (blocks keyboard PageDown & touch scrolling behind drawer) and handle Escape
+  // Reference-counted scroll lock (safe across handoffs to CvModal or route changes) & Escape key
   useEffect(() => {
     if (!mobileOpen) return;
 
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
+    lockScroll('mobile-nav');
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
-        startScroll();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      if (!document.querySelector('[aria-modal="true"]')) {
-        document.documentElement.style.overflow = prevHtmlOverflow;
-        document.body.style.overflow = prevBodyOverflow;
-      }
+      unlockScroll('mobile-nav');
     };
-  }, [mobileOpen, startScroll]);
+  }, [mobileOpen, lockScroll, unlockScroll]);
 
   const toggleMobileMenu = () => {
-    setMobileOpen((prev) => {
-      const next = !prev;
-      if (next) stopScroll();
-      else startScroll();
-      return next;
-    });
+    setMobileOpen((prev) => !prev);
   };
 
   const handleOpenCv = () => {

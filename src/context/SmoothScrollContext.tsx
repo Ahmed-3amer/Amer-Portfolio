@@ -15,8 +15,12 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface SmoothScrollContextValue {
-  stopScroll: () => void;
-  startScroll: () => void;
+  /** Pause Lenis without touching html/body overflow (e.g. route transitions) */
+  stopScroll: (lockId?: string) => void;
+  startScroll: (lockId?: string) => void;
+  /** Full reference-counted modal/drawer scroll lock (Lenis + html/body overflow) */
+  lockScroll: (lockId: string) => void;
+  unlockScroll: (lockId: string) => void;
   scrollTo: (target: string | number | HTMLElement, immediate?: boolean) => void;
 }
 
@@ -24,6 +28,25 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null)
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const lenisLocksRef = useRef<Set<string>>(new Set());
+  const overflowLocksRef = useRef<Set<string>>(new Set());
+
+  const syncScrollLocks = useCallback(() => {
+    const isOverflowLocked = overflowLocksRef.current.size > 0;
+    const isLenisLocked = lenisLocksRef.current.size > 0;
+
+    document.documentElement.style.overflow = isOverflowLocked ? 'hidden' : '';
+    document.body.style.overflow = isOverflowLocked ? 'hidden' : '';
+
+    if (lenisRef.current) {
+      if (isLenisLocked || document.hidden) {
+        lenisRef.current.stop();
+      } else {
+        lenisRef.current.resize();
+        lenisRef.current.start();
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -48,7 +71,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         lenis.stop();
-      } else {
+      } else if (lenisLocksRef.current.size === 0) {
+        lenis.resize();
         lenis.start();
       }
     };
@@ -72,6 +96,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('resize', handleResize, { passive: true });
 
+    // Apply any locks registered before Lenis initialized
+    syncScrollLocks();
+
     return () => {
       window.clearTimeout(resizeTimer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
@@ -80,17 +107,46 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
+      lenisLocksRef.current.clear();
+      overflowLocksRef.current.clear();
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     };
-  }, []);
+  }, [syncScrollLocks]);
 
-  const stopScroll = useCallback(() => {
-    lenisRef.current?.stop();
-  }, []);
+  const stopScroll = useCallback(
+    (lockId = 'transition') => {
+      lenisLocksRef.current.add(lockId);
+      syncScrollLocks();
+    },
+    [syncScrollLocks],
+  );
 
-  const startScroll = useCallback(() => {
-    lenisRef.current?.resize();
-    lenisRef.current?.start();
-  }, []);
+  const startScroll = useCallback(
+    (lockId = 'transition') => {
+      lenisLocksRef.current.delete(lockId);
+      syncScrollLocks();
+    },
+    [syncScrollLocks],
+  );
+
+  const lockScroll = useCallback(
+    (lockId: string) => {
+      overflowLocksRef.current.add(lockId);
+      lenisLocksRef.current.add(lockId);
+      syncScrollLocks();
+    },
+    [syncScrollLocks],
+  );
+
+  const unlockScroll = useCallback(
+    (lockId: string) => {
+      overflowLocksRef.current.delete(lockId);
+      lenisLocksRef.current.delete(lockId);
+      syncScrollLocks();
+    },
+    [syncScrollLocks],
+  );
 
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, immediate = false) => {
@@ -115,8 +171,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<SmoothScrollContextValue>(
-    () => ({ stopScroll, startScroll, scrollTo }),
-    [stopScroll, startScroll, scrollTo],
+    () => ({ stopScroll, startScroll, lockScroll, unlockScroll, scrollTo }),
+    [stopScroll, startScroll, lockScroll, unlockScroll, scrollTo],
   );
 
   return (

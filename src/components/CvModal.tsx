@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, Download, FileText, X } from 'lucide-react';
 import { useCvModal } from '@/context/CvModalContext';
+import { useSmoothScroll } from '@/context/SmoothScrollContext';
 import { PROFILE } from '@/data/profile';
 
 export function CvModal() {
   const { isOpen, closeCvModal } = useCvModal();
+  const { lockScroll, unlockScroll } = useSmoothScroll();
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(min-width: 640px)').matches
@@ -25,10 +27,7 @@ export function CvModal() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
+    lockScroll('cv-modal');
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -58,10 +57,9 @@ export function CvModal() {
     return () => {
       ctx.revert();
       window.removeEventListener('keydown', handleKeyDown);
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      unlockScroll('cv-modal');
     };
-  }, [isOpen, closeCvModal]);
+  }, [isOpen, closeCvModal, lockScroll, unlockScroll]);
 
   if (!isOpen) return null;
 

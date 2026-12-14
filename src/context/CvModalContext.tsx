@@ -6,7 +6,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { useSmoothScroll } from '@/context/SmoothScrollContext';
 
 interface CvModalContextValue {
   isOpen: boolean;
@@ -18,17 +17,14 @@ const CvModalContext = createContext<CvModalContextValue | null>(null);
 
 export function CvModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const { stopScroll, startScroll } = useSmoothScroll();
 
   const openCvModal = useCallback(() => {
-    stopScroll();
     setIsOpen(true);
-  }, [stopScroll]);
+  }, []);
 
   const closeCvModal = useCallback(() => {
     setIsOpen(false);
-    startScroll();
-  }, [startScroll]);
+  }, []);
 
   const value = useMemo<CvModalContextValue>(
     () => ({ isOpen, openCvModal, closeCvModal }),
